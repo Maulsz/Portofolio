@@ -44,7 +44,7 @@
         "url": "https://maulverse.vercel.app/",
         "jobTitle": "Frontend Web Developer",
         "address": { "@type": "PostalAddress", "addressLocality": "Makassar", "addressCountry": "ID" },
-        "sameAs": ["https://github.com/Maul-ind", "https://t.me/Maulario"]
+        "sameAs": ["https://github.com/Maulsz", "https://t.me/Maulario"]
       }
     </script>
 
@@ -151,14 +151,14 @@
             </div>
 
             <ul class="socials reveal" aria-label="Social links">
-              <li><a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer">GitHub<i class="fa-solid fa-arrow-right ext"></i></a></li>
+              <li><a href="https://github.com/Maulsz" target="_blank" rel="noopener noreferrer">GitHub<i class="fa-solid fa-arrow-right ext"></i></a></li>
               <li><a href="https://www.instagram.com/terbullzz?igsh=emt1M3psNnRlaHlr" target="_blank" rel="noopener noreferrer">Instagram<i class="fa-solid fa-arrow-right ext"></i></a></li>
               <li><a href="https://t.me/Maulario" target="_blank" rel="noopener noreferrer">Telegram<i class="fa-solid fa-arrow-right ext"></i></a></li>
             </ul>
           </div>
 
           <figure class="hero-visual reveal">
-            <div class="portrait" data-tilt>
+            <div class="portrait glow-hover" data-tilt>
               <img
                 src="assets/image/hero.webp"
                 alt="Mario Habib Maulana"
@@ -174,9 +174,16 @@
           </figure>
         </div>
 
-        <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
-          <span class="mouse"><span></span></span>
-        </a>
+        <div class="container hero-foot">
+          <a href="#contact" class="now-building">
+            <span class="nb-label">Got an idea?</span>
+            <span class="nb-name">Let's build it together</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <p class="local-time" aria-label="Local time in Makassar">
+            Makassar <time id="localTime">--:--</time> WITA
+          </p>
+        </div>
       </section>
 
       <!-- =============== Marquee =============== -->
@@ -196,7 +203,7 @@
           </header>
 
           <div class="bento">
-            <figure class="bento-card bento-photo spot reveal">
+            <figure class="bento-card bento-photo glow-hover reveal" data-tilt>
               <img
                 src="assets/image/about.webp"
                 alt="Mario playing volleyball at school, wearing jersey number 0"
@@ -232,8 +239,8 @@
               <small>Tools &amp; tech</small>
             </div>
             <div class="bento-card stat spot reveal">
-              <b><span class="count" data-to="2">0</span></b>
-              <small>Shipped projects</small>
+              <b><span class="count" data-to="5">0</span></b>
+              <small>Projects built</small>
             </div>
             <div class="bento-card stat spot reveal">
               <b class="stat-text">Makassar</b>
@@ -310,14 +317,102 @@
           </header>
 
           <div class="projects">
+            <!-- Proker OSIS -->
+            <article class="project reveal" data-project="proker-osis">
+              <a class="project-media" href="https://proker-osis-iqis.vercel.app" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Jadwal Proker OSIS live app">
+                <img src="assets/projects-img/proker-osis.webp" alt="Jadwal Proker OSIS — monthly calendar with the day's agenda" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live app</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">01</span>
+                <h3>Jadwal Proker OSIS</h3>
+                <p class="project-kind">Scheduling web app for my school's OSIS <span class="status">Live</span></p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
+                  <li><i class="fa-solid fa-table-cells" aria-hidden="true"></i>Google Sheets + Apps Script</li>
+                </ul>
+                <p>
+                  A calendar app for planning the student council's work
+                  programs. Admins add, edit and archive activities, and members
+                  get automatic Telegram reminders — with Google Sheets and Apps
+                  Script as the backend.
+                </p>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://proker-osis-iqis.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Live app</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/Maulsz/proker-osis-iqis" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="proker-osis">Details <i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mangkasara -->
+            <article class="project reverse reveal" data-project="mangkasara">
+              <a class="project-media" href="https://maulsz.github.io/Mangkasara/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Mangkasara live demo">
+                <img src="assets/projects-img/mangkasara.webp" alt="Mangkasara homepage — Discover the Taste of Makassar" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">02</span>
+                <h3>Mangkasara</h3>
+                <p class="project-kind">Culinary encyclopedia <span class="status">In progress</span></p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
+                </ul>
+                <p>
+                  A website for exploring traditional food from Makassar. Browse
+                  the collection, search, filter by category or pick a random
+                  dish, then read about its ingredients, how it's made and the
+                  story behind it.
+                </p>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://maulsz.github.io/Mangkasara/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/Maulsz/Mangkasara" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="mangkasara">Details <i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Jejak Nusa -->
+            <article class="project reveal" data-project="jejak-nusa">
+              <a class="project-media" href="https://maulsz.github.io/Jejak-Nusa/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Jejak Nusa live demo">
+                <img src="assets/projects-img/jejak-nusa.webp" alt="Jejak Nusa homepage — More Than Places, It's Stories" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">03</span>
+                <h3>Jejak Nusa</h3>
+                <p class="project-kind">Cultural exploration site <span class="status">Dummy project</span></p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
+                </ul>
+                <p>
+                  A showcase of Indonesian heritage — traditional architecture,
+                  local cuisine, arts and iconic destinations. Built with dummy
+                  data as a hands-on way to learn JavaScript: DOM rendering,
+                  modals and ES modules.
+                </p>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://maulsz.github.io/Jejak-Nusa/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/Maulsz/Jejak-Nusa" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="jejak-nusa">Details <i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </article>
+
             <!-- Fazzilet -->
-            <article class="project reveal" data-project="fazzilet">
+            <article class="project reverse reveal" data-project="fazzilet">
               <a class="project-media" href="https://student-arc.github.io/Fazzilet-Landing-Page/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Fazzilet live demo">
                 <img src="assets/projects-img/fazzilet.webp" alt="Fazzilet landing page preview" width="1600" height="900" loading="lazy" />
                 <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
               </a>
               <div class="project-body">
-                <span class="project-index mono">01</span>
+                <span class="project-index mono">04</span>
                 <h3>Fazzilet</h3>
                 <p class="project-kind">E-commerce landing page</p>
                 <ul class="tags" aria-label="Built with">
@@ -338,13 +433,13 @@
             </article>
 
             <!-- Sici -->
-            <article class="project reverse reveal" data-project="sici">
+            <article class="project reveal" data-project="sici">
               <a class="project-media" href="https://sici-dev.github.io/Sici/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Sici live demo">
                 <img src="assets/projects-img/sici.webp" alt="Sici Islamic learning platform preview" width="1600" height="900" loading="lazy" />
                 <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
               </a>
               <div class="project-body">
-                <span class="project-index mono">02</span>
+                <span class="project-index mono">05</span>
                 <h3>Sici</h3>
                 <p class="project-kind">Educational web platform · Team project</p>
                 <ul class="tags" aria-label="Built with">
@@ -368,7 +463,7 @@
 
           <div class="more-projects reveal">
             <p>More experiments live on my GitHub.</p>
-            <a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+            <a href="https://github.com/Maulsz" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
               <i class="fa-brands fa-github"></i> View GitHub
             </a>
           </div>
@@ -388,8 +483,8 @@
             </a>
 
             <div class="contact-links">
-              <a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer" class="contact-link">
-                <i class="fa-brands fa-github"></i><span><small>GitHub</small>Maul-ind</span><i class="fa-solid fa-arrow-right ext arrow"></i>
+              <a href="https://github.com/Maulsz" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="fa-brands fa-github"></i><span><small>GitHub</small>Maulsz</span><i class="fa-solid fa-arrow-right ext arrow"></i>
               </a>
               <a href="https://t.me/Maulario" target="_blank" rel="noopener noreferrer" class="contact-link">
                 <i class="fa-brands fa-telegram"></i><span><small>Telegram</small>@Maulario</span><i class="fa-solid fa-arrow-right ext arrow"></i>

@@ -605,7 +605,7 @@ body.has-cursor .cursor-glow {
   color: var(--text-2);
   padding-bottom: 2px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: color 0.3s ease, background-size 0.4s var(--ease);
+  transition: color 0.3s ease, background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .socials a i {
@@ -667,43 +667,82 @@ i.ext {
   color: var(--text-3);
 }
 
-.scroll-hint {
+/* bottom strip: what I'm building + Makassar local time */
+.hero-foot {
   position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  opacity: 0.7;
-  transition: opacity 0.3s;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-3);
+  animation: footIn 1s var(--ease) 0.9s both;
 }
 
-.scroll-hint:hover {
-  opacity: 1;
+@keyframes footIn {
+  from { opacity: 0; transform: translateY(12px); }
 }
 
-.mouse {
-  display: block;
-  width: 24px;
-  height: 38px;
-  border: 2px solid var(--text-3);
-  border-radius: 14px;
-  position: relative;
+.now-building {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-width: 0;
 }
 
-.mouse span {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 3px;
-  height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--primary-2);
-  animation: wheel 1.8s var(--ease) infinite;
+.nb-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary-2);
 }
 
-@keyframes wheel {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(12px); opacity: 0; }
+:root[data-theme="light"] .nb-label {
+  color: var(--primary);
+}
+
+.nb-name {
+  color: var(--text);
+  font-weight: 600;
+  padding-bottom: 2px;
+  /* underline drawn left → right on hover (same as the social links) */
+  background: linear-gradient(var(--primary-2), var(--primary-2)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-theme="light"] .nb-name {
+  background-image: linear-gradient(var(--primary), var(--primary));
+}
+
+.now-building i {
+  align-self: center;
+  font-size: 12px;
+  transition: transform 0.3s var(--ease), color 0.3s ease;
+}
+
+.now-building:hover .nb-name,
+.now-building:focus-visible .nb-name {
+  background-size: 100% 1px;
+}
+
+.now-building:hover i {
+  color: var(--primary-2);
+  transform: translateX(4px);
+}
+
+.local-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.local-time time {
+  color: var(--text);
 }
 
 /* ---------- Marquee ---------- */
@@ -863,8 +902,24 @@ i.ext {
   transition: transform 1.2s var(--ease);
 }
 
-.bento-photo:hover img {
-  transform: scale(1.05);
+/* shared hover for the hero portrait and the About photo: tilt (JS) + teal glow */
+.glow-hover {
+  transition: transform 0.6s var(--ease), box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.glow-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow:
+    0 0 0 1px rgba(45, 212, 191, 0.35),
+    0 0 40px -6px rgba(45, 212, 191, 0.45),
+    0 30px 80px -20px rgba(20, 184, 166, 0.55);
+}
+
+:root[data-theme="light"] .glow-hover:hover {
+  box-shadow:
+    0 0 0 1px rgba(13, 148, 136, 0.35),
+    0 0 36px -6px rgba(13, 148, 136, 0.35),
+    0 30px 70px -24px rgba(13, 148, 136, 0.45);
 }
 
 .bento-bio {
@@ -1108,6 +1163,23 @@ i.ext {
   margin-top: 4px;
 }
 
+.status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary-2);
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "/";
+  margin: 0 8px 0 4px;
+  color: var(--text-3);
+}
+
+:root[data-theme="light"] .status {
+  color: var(--primary);
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -1132,6 +1204,13 @@ i.ext {
   width: 16px;
   height: 16px;
   object-fit: contain;
+}
+
+.tags i {
+  width: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #34a853;
 }
 
 .project-body > p:not(.project-kind) {
@@ -1398,6 +1477,28 @@ i.ext {
   transform: none;
 }
 
+/* .reveal is declared after .glow-hover and would wipe its box-shadow
+   transition — once revealed, keep both the entrance and the glow smooth */
+.reveal.show.glow-hover {
+  transition: opacity 0.9s var(--ease), transform 0.6s var(--ease), box-shadow 0.45s ease, border-color 0.45s ease;
+  transition-delay: 0s;
+}
+
+/* About photo is a much wider card: a tighter, softer glow than the portrait */
+.bento-photo.glow-hover:hover {
+  box-shadow:
+    0 0 0 1px rgba(45, 212, 191, 0.3),
+    0 0 18px -6px rgba(45, 212, 191, 0.35),
+    0 16px 36px -22px rgba(20, 184, 166, 0.5);
+}
+
+:root[data-theme="light"] .bento-photo.glow-hover:hover {
+  box-shadow:
+    0 0 0 1px rgba(13, 148, 136, 0.3),
+    0 0 16px -6px rgba(13, 148, 136, 0.28),
+    0 16px 32px -22px rgba(13, 148, 136, 0.4);
+}
+
 /* the name animates per-letter instead */
 .hero-name.reveal {
   opacity: 1;
@@ -1412,7 +1513,7 @@ i.ext {
     height: 100vh;
     height: 100svh;
     min-height: 560px;
-    padding: calc(var(--header-h) + 14px) 0 56px;
+    padding: calc(var(--header-h) + 14px) 0 84px;
   }
 
   .hero-name {
@@ -1438,7 +1539,7 @@ i.ext {
   }
 
   .portrait {
-    height: clamp(300px, calc(100svh - var(--header-h) - 190px), 600px);
+    height: clamp(300px, calc(100svh - var(--header-h) - 215px), 600px);
     width: auto;
   }
 }
@@ -1615,9 +1716,16 @@ i.ext {
     padding: calc(var(--header-h) + 48px) 0 110px;
   }
 
-  .scroll-hint {
-    display: none;
+  .hero-foot {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
   }
+
+  .now-building {
+    justify-content: center;
+  }
+
 
   .section {
     padding: 84px 0;
@@ -1723,4 +1831,14 @@ i.ext {
   .marquee-track {
     animation: none;
   }
+}
+
+/* inline code inside the project modal */
+.modal-text code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }

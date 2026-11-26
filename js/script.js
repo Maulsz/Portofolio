@@ -13,6 +13,27 @@
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- Makassar local time (WITA, UTC+8) ---------- */
+  const timeEl = $("#localTime");
+  if (timeEl) {
+    let fmt;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit" });
+    } catch (e) {
+      fmt = null; // very old browser: hide the clock
+    }
+    if (fmt) {
+      const tickClock = () => {
+        timeEl.textContent = fmt.format(new Date());
+        timeEl.dateTime = new Date().toISOString();
+      };
+      tickClock();
+      setInterval(tickClock, 15000);
+    } else {
+      timeEl.parentElement.hidden = true;
+    }
+  }
+
   /* ---------- Theme toggle ---------- */
   const root = document.documentElement;
   const themeBtn = $("#themeToggle");
@@ -256,7 +277,8 @@
         const r = el.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = "transform 0.15s ease-out";
+        // keep the glow/border fading smoothly while the tilt follows the cursor
+        el.style.transition = "transform 0.15s ease-out, box-shadow 0.5s ease, border-color 0.5s ease";
         el.style.transform = `perspective(900px) rotateX(${-py * max}deg) rotateY(${px * max}deg)`;
       });
       el.addEventListener("pointerleave", () => {
@@ -298,6 +320,57 @@
 
   /* ---------- Project modal ---------- */
   const projects = {
+    "proker-osis": {
+      title: "Jadwal Proker OSIS",
+      kind: "Scheduling web app for my school's OSIS · Live",
+      img: "assets/projects-img/proker-osis.webp",
+      html: `
+        <p>A real web app built for the OSIS (student council) of SMKIT Ibnul Qayyim Makassar to plan and track their work programs (proker) in one shared calendar.</p>
+        <p>The frontend is plain HTML, CSS and vanilla JavaScript — no framework, no build tools. The backend is a Google Apps Script web app with Google Sheets as the database, and the site is deployed on Vercel.</p>
+        <ul>
+          <li>Interactive monthly calendar with a daily agenda panel and event detail modal</li>
+          <li>Filter by unit (Ikhwan, Akhwat, Bersama) and colour-coded divisions</li>
+          <li>Password-protected admin mode (HMAC tokens) to add, edit and delete activities</li>
+          <li>Automatic Telegram reminders, sent separately to Ikhwan and Akhwat</li>
+          <li>Auto-archive with post-event evaluation, dark / light mode and live WITA clock</li>
+        </ul>`,
+      demo: "https://proker-osis-iqis.vercel.app",
+      code: "https://github.com/Maulsz/proker-osis-iqis",
+      codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
+    },
+    mangkasara: {
+      title: "Mangkasara",
+      kind: "Culinary encyclopedia · In progress",
+      img: "assets/projects-img/mangkasara.webp",
+      html: `
+        <p>Mangkasara is a culinary exploration and encyclopedia website focused on traditional food from Makassar, South Sulawesi. It's built to inform and educate — not a food-ordering service or marketplace.</p>
+        <p>The current version is a frontend MVP that runs on local JavaScript data. The next stage adds a PHP &amp; MySQL backend with dynamic data, admin CRUD and working favorites.</p>
+        <ul>
+          <li>Catalog with search, category filters and a random dish picker</li>
+          <li>Detail pages: ingredients, preparation steps, characteristics and cultural story</li>
+          <li>Responsive multi-page site — HTML, CSS &amp; vanilla JavaScript</li>
+        </ul>`,
+      demo: "https://maulsz.github.io/Mangkasara/",
+      code: "https://github.com/Maulsz/Mangkasara",
+      codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
+    },
+    "jejak-nusa": {
+      title: "Jejak Nusa",
+      kind: "Cultural exploration site · Dummy project",
+      img: "assets/projects-img/jejak-nusa.webp",
+      html: `
+        <p>JejakNusa showcases Indonesia's cultural heritage — traditional architecture, local cuisine, arts and iconic destinations — and the stories behind each place.</p>
+        <p>It's a dummy project made to learn JavaScript by building a real website: managing data, manipulating the DOM, handling user interaction and connecting the pieces together.</p>
+        <ul>
+          <li>Auto-playing hero slideshow</li>
+          <li>Category modals that list places, with a detail view inside</li>
+          <li>Featured destinations, active navbar on scroll, open/close animations</li>
+          <li>Data and logic split into ES modules (<code>data.js</code> + <code>main.js</code>)</li>
+        </ul>`,
+      demo: "https://maulsz.github.io/Jejak-Nusa/",
+      code: "https://github.com/Maulsz/Jejak-Nusa",
+      codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
+    },
     fazzilet: {
       title: "Fazzilet",
       kind: "Cosmetic e-commerce landing page",
@@ -349,9 +422,12 @@
         mTitle.textContent = p.title;
         mKind.textContent = p.kind;
         mText.innerHTML = p.html;
-        mActions.innerHTML = `
-          <a class="btn btn-sm btn-primary" href="${p.demo}" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Live demo</a>
-          <a class="btn btn-sm btn-ghost" href="${p.code}" target="_blank" rel="noopener noreferrer">${p.codeLabel}</a>`;
+        const demoBtn = p.demo
+          ? `<a class="btn btn-sm btn-primary" href="${p.demo}" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Live demo</a>`
+          : "";
+        const codeCls = p.demo ? "btn-ghost" : "btn-primary";
+        mActions.innerHTML = `${demoBtn}
+          <a class="btn btn-sm ${codeCls}" href="${p.code}" target="_blank" rel="noopener noreferrer">${p.codeLabel}</a>`;
         modal.showModal();
         modal.scrollTop = 0;
         document.body.style.overflow = "hidden";
