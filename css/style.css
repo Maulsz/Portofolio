@@ -23,7 +23,9 @@
   --text-3: #7d8a88;
 
   --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
-  --glow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 10px 40px -10px rgba(20, 184, 166, 0.45);
+  --glow:
+    0 0 0 1px rgba(45, 212, 191, 0.25),
+    0 10px 40px -10px rgba(20, 184, 166, 0.45);
 
   --radius: 22px;
   --radius-sm: 14px;
@@ -57,7 +59,8 @@
   --text-3: #6b7a77;
 
   --shadow: 0 20px 50px -24px rgba(8, 40, 36, 0.25);
-  --glow: 0 0 0 1px rgba(13, 148, 136, 0.3), 0 12px 36px -12px rgba(13, 148, 136, 0.4);
+  --glow:
+    0 0 0 1px rgba(13, 148, 136, 0.3), 0 12px 36px -12px rgba(13, 148, 136, 0.4);
   color-scheme: light;
 }
 
@@ -74,6 +77,56 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
+  /* keep the scrollbar's space reserved, so locking scroll for a modal
+     doesn't shift the whole page sideways */
+  scrollbar-gutter: stable;
+}
+
+/* ---------- Scrollbars (page, modals, everything) ---------- */
+:root {
+  --scroll-thumb: rgba(125, 138, 136, 0.45); /* --text-3 at 45% */
+  --scroll-thumb-hover: var(--primary);
+}
+
+:root[data-theme="light"] {
+  --scroll-thumb: rgba(107, 122, 119, 0.45);
+}
+
+/* keep the modal's scrollbar clear of its rounded corners */
+.modal::-webkit-scrollbar-track {
+  margin-block: 18px;
+}
+
+/* Chrome, Edge, Safari: slim, rounded, inset from the edge */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent; /* the "inset" — clip leaves a gap around the thumb */
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-hover);
+}
+
+/* Firefox only — on Chromium these standard properties would switch off
+   the ::-webkit-scrollbar styling above, so keep them scoped */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
 }
 
 body {
@@ -84,7 +137,9 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
 }
 
 img {
@@ -175,7 +230,11 @@ ul {
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.13), transparent 65%);
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.13),
+    transparent 65%
+  );
   opacity: 0;
   transition: opacity 0.4s ease;
   will-change: transform;
@@ -186,7 +245,11 @@ body.has-cursor .cursor-glow {
 }
 
 :root[data-theme="light"] .cursor-glow {
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.12), transparent 65%);
+  background: radial-gradient(
+    circle,
+    rgba(13, 148, 136, 0.12),
+    transparent 65%
+  );
 }
 
 /* ---------- Buttons ---------- */
@@ -205,7 +268,12 @@ body.has-cursor .cursor-glow {
   line-height: 1;
   white-space: nowrap;
   border: 1px solid transparent;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
   will-change: transform;
 }
 
@@ -299,7 +367,9 @@ body.has-cursor .cursor-glow {
 
 .theme-toggle i {
   position: absolute;
-  transition: transform 0.5s var(--ease), opacity 0.3s ease;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.3s ease;
 }
 
 .theme-toggle .fa-sun {
@@ -334,7 +404,10 @@ body.has-cursor .cursor-glow {
   padding: 0 14px 0 18px;
   border-radius: 999px;
   border: 1px solid transparent;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease, top 0.4s var(--ease);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    top 0.4s var(--ease);
 }
 
 /* backdrop on a pseudo so fixed children (mobile nav) aren't trapped */
@@ -412,7 +485,10 @@ body.has-cursor .cursor-glow {
   background: var(--primary-soft);
   border: 1px solid var(--border-strong);
   box-shadow: 0 0 22px -6px rgba(20, 184, 166, 0.55);
-  transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
+  transition:
+    transform 0.5s var(--ease),
+    width 0.5s var(--ease),
+    opacity 0.3s;
   pointer-events: none;
   opacity: 0;
 }
@@ -464,8 +540,16 @@ body.has-cursor .cursor-glow {
   width: 100%;
   height: 100%;
   z-index: -2;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 60% 45%,
+    #000 30%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 60% 45%,
+    #000 30%,
+    transparent 75%
+  );
 }
 
 .hero-glow {
@@ -474,8 +558,16 @@ body.has-cursor .cursor-glow {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(600px circle at 75% 35%, rgba(20, 184, 166, 0.16), transparent 60%),
-    radial-gradient(500px circle at 10% 80%, rgba(45, 212, 191, 0.08), transparent 60%);
+    radial-gradient(
+      600px circle at 75% 35%,
+      rgba(20, 184, 166, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      500px circle at 10% 80%,
+      rgba(45, 212, 191, 0.08),
+      transparent 60%
+    );
 }
 
 .hero-grid {
@@ -503,6 +595,7 @@ body.has-cursor .cursor-glow {
   font-size: clamp(44px, 7.4vw, 96px);
   line-height: 0.98;
   letter-spacing: -0.045em;
+  cursor: default;
 }
 
 .hero-name .split {
@@ -514,7 +607,9 @@ body.has-cursor .cursor-glow {
   display: inline-block;
   opacity: 0;
   transform: translateY(0.5em) rotate(6deg);
-  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
   transition-delay: calc(var(--i) * 35ms + 150ms);
 }
 
@@ -572,7 +667,9 @@ body.has-cursor .cursor-glow {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-lead {
@@ -604,8 +701,11 @@ body.has-cursor .cursor-glow {
   gap: 6px;
   color: var(--text-2);
   padding-bottom: 2px;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: color 0.3s ease, background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
+  transition:
+    color 0.3s ease,
+    background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .socials a i {
@@ -685,7 +785,10 @@ i.ext {
 }
 
 @keyframes footIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .now-building {
@@ -711,7 +814,8 @@ i.ext {
   font-weight: 600;
   padding-bottom: 2px;
   /* underline drawn left → right on hover (same as the social links) */
-  background: linear-gradient(var(--primary-2), var(--primary-2)) 0 100% / 0 1px no-repeat;
+  background: linear-gradient(var(--primary-2), var(--primary-2)) 0 100% / 0 1px
+    no-repeat;
   transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -722,7 +826,9 @@ i.ext {
 .now-building i {
   align-self: center;
   font-size: 12px;
-  transition: transform 0.3s var(--ease), color 0.3s ease;
+  transition:
+    transform 0.3s var(--ease),
+    color 0.3s ease;
 }
 
 .now-building:hover .nb-name,
@@ -752,8 +858,20 @@ i.ext {
   padding: 22px 0;
   border-block: 1px solid var(--border);
   background: var(--bg-2);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
 }
 
 .marquee-track {
@@ -775,12 +893,187 @@ i.ext {
   font-size: 0.7em;
 }
 
-.marquee:hover .marquee-track {
+/* JS eases the speed down/up; this is only the fallback when it can't */
+.marquee.is-paused .marquee-track {
   animation-play-state: paused;
 }
 
+.marquee-item {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.marquee.has-active .marquee-item {
+  opacity: 0.35;
+}
+
+.marquee .marquee-item.is-active,
+.marquee-item:hover {
+  opacity: 1;
+  color: var(--text);
+}
+
+.marquee-item:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 2px;
+}
+
+/* Tooltip lives outside .marquee so its overflow/mask can't clip it */
+.tech-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.2s ease,
+    translate 0.25s var(--ease);
+  pointer-events: none;
+}
+
+.tech-tip.is-open {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.tech-tip.is-below {
+  translate: 0 -6px;
+}
+
+.tech-tip.is-below.is-open {
+  translate: 0 0;
+}
+
+/* little arrow pointing at the item */
+.tech-tip::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border: inherit;
+  border-top: 0;
+  border-left: 0;
+  transform: translate(-50%, -5px) rotate(45deg);
+}
+
+.tech-tip.is-below::after {
+  top: auto;
+  bottom: 100%;
+  transform: translate(-50%, 5px) rotate(-135deg);
+}
+
+.tech-tip p {
+  margin: 0;
+}
+
+.tech-tip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px !important;
+}
+
+.tech-tip-head b {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text);
+}
+
+.tech-tip-head span,
+.tech-tip-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.tech-tip-desc {
+  color: var(--text-2);
+}
+
+.tech-tip-count {
+  margin-top: 8px !important;
+  color: var(--primary-2);
+}
+
+:root[data-theme="light"] .tech-tip-count {
+  color: var(--primary);
+}
+
+.tech-tip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-2);
+  text-decoration: none;
+}
+
+:root[data-theme="light"] .tech-tip-link {
+  color: var(--primary);
+}
+
+.tech-tip-link i {
+  font-size: 11px;
+  transition: transform 0.3s var(--ease);
+}
+
+.tech-tip-link:hover i {
+  transform: translateX(3px);
+}
+
+/* Skill card highlighted after jumping from the marquee */
+.skill-card:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.skill-card.is-pinged {
+  animation: skill-ping 1.6s var(--ease);
+}
+
+@keyframes skill-ping {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  25%,
+  60% {
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 4px var(--primary-soft),
+      0 0 32px -4px var(--primary);
+  }
+}
+
 @keyframes marquee {
-  to { transform: translateX(calc(-50% - 14px)); }
+  to {
+    transform: translateX(calc(-50% - 14px));
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -844,7 +1137,11 @@ i.ext {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.12), transparent 45%);
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(45, 212, 191, 0.12),
+    transparent 45%
+  );
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -856,8 +1153,14 @@ i.ext {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.7), transparent 50%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(45, 212, 191, 0.7),
+    transparent 50%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
@@ -883,7 +1186,9 @@ i.ext {
   background: var(--surface);
   border: 1px solid var(--border);
   overflow: hidden;
-  transition: transform 0.5s var(--ease), border-color 0.3s;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s;
 }
 
 .bento-photo {
@@ -904,7 +1209,10 @@ i.ext {
 
 /* shared hover for the hero portrait and the About photo: tilt (JS) + teal glow */
 .glow-hover {
-  transition: transform 0.6s var(--ease), box-shadow 0.5s ease, border-color 0.5s ease;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
 }
 
 .glow-hover:hover {
@@ -1023,14 +1331,24 @@ i.ext {
 }
 
 .skill-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
+  width: 100%;
   padding: 18px;
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border);
-  transition: transform 0.5s var(--ease), opacity 0.4s ease, border-color 0.3s, filter 0.4s ease;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.4s ease,
+    border-color 0.3s,
+    filter 0.4s ease;
   transform-style: preserve-3d;
 }
 
@@ -1064,6 +1382,36 @@ i.ext {
   opacity: 0.25;
   filter: grayscale(1);
   transform: scale(0.97);
+}
+
+.skill-card:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 3px;
+}
+
+/* "+" hint that the card opens details */
+.skill-card-more {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  color: var(--text-3);
+  opacity: 0.6;
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s var(--ease);
+}
+
+.skill-card:hover .skill-card-more,
+.skill-card:focus-visible .skill-card-more {
+  opacity: 1;
+  color: var(--primary-2);
+  transform: rotate(90deg);
+}
+
+:root[data-theme="light"] .skill-card:hover .skill-card-more {
+  color: var(--primary);
 }
 
 /* ---------- Projects ---------- */
@@ -1104,7 +1452,9 @@ i.ext {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1s var(--ease), filter 0.6s ease;
+  transition:
+    transform 1s var(--ease),
+    filter 0.6s ease;
 }
 
 .project-media:hover img {
@@ -1261,7 +1611,10 @@ i.ext {
 }
 
 @keyframes modalIn {
-  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
 }
 
 .modal-close {
@@ -1322,6 +1675,131 @@ i.ext {
   font-family: var(--font-mono);
 }
 
+/* ---------- Skill modal ---------- */
+.skill-modal {
+  width: min(520px, 100% - 32px);
+}
+
+.skill-modal .modal-close {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.skill-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 48px; /* room for the close button */
+}
+
+.skill-modal-head img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: contain;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.skill-modal .modal-body h3 {
+  font-size: 28px;
+}
+
+.skill-modal .modal-kind {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.skill-modal-def {
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.skill-modal-label {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-2);
+}
+
+:root[data-theme="light"] .skill-modal-label {
+  color: var(--primary);
+}
+
+.skill-modal-use {
+  margin-top: 6px;
+  color: var(--text-2);
+}
+
+.skill-modal-projects ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.skill-modal-project {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-modal-project small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.skill-modal-project i {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-3);
+  transition:
+    transform 0.3s var(--ease),
+    color 0.3s ease;
+}
+
+.skill-modal-project:hover,
+.skill-modal-project:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--primary-soft);
+}
+
+.skill-modal-project:hover i,
+.skill-modal-project:focus-visible i {
+  transform: translateX(3px);
+  color: var(--primary-2);
+}
+
+.skill-modal-project:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: 2px;
+}
+
 /* ---------- Contact ---------- */
 .contact {
   padding-bottom: 80px;
@@ -1348,7 +1826,11 @@ i.ext {
   width: 700px;
   height: 500px;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(20, 184, 166, 0.28), transparent);
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 184, 166, 0.28),
+    transparent
+  );
   filter: blur(20px);
   pointer-events: none;
 }
@@ -1383,7 +1865,9 @@ i.ext {
   background: var(--surface-2);
   border: 1px solid var(--border);
   text-align: left;
-  transition: transform 0.4s var(--ease), border-color 0.3s;
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s;
   min-width: 0;
 }
 
@@ -1416,7 +1900,9 @@ i.ext {
 .contact-link .arrow {
   font-size: 13px;
   color: var(--text-3);
-  transition: transform 0.4s var(--ease), color 0.3s;
+  transition:
+    transform 0.4s var(--ease),
+    color 0.3s;
 }
 
 .contact-link:hover {
@@ -1468,7 +1954,9 @@ i.ext {
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
   transition-delay: var(--d, 0s);
 }
 
@@ -1480,7 +1968,11 @@ i.ext {
 /* .reveal is declared after .glow-hover and would wipe its box-shadow
    transition — once revealed, keep both the entrance and the glow smooth */
 .reveal.show.glow-hover {
-  transition: opacity 0.9s var(--ease), transform 0.6s var(--ease), box-shadow 0.45s ease, border-color 0.45s ease;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.6s var(--ease),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
   transition-delay: 0s;
 }
 
@@ -1545,7 +2037,9 @@ i.ext {
 }
 
 @media (max-width: 1080px) {
-  .nav-link { padding: 9px 12px; }
+  .nav-link {
+    padding: 9px 12px;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1678,7 +2172,10 @@ i.ext {
     height: 30px;
     border-radius: 999px;
     font-size: 16px;
-    transition: background-color 0.35s var(--ease), color 0.3s ease, transform 0.35s var(--ease);
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.3s ease,
+      transform 0.35s var(--ease);
   }
 
   .nav-link:active i {
@@ -1725,7 +2222,6 @@ i.ext {
   .now-building {
     justify-content: center;
   }
-
 
   .section {
     padding: 84px 0;

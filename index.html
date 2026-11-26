@@ -187,11 +187,17 @@
       </section>
 
       <!-- =============== Marquee =============== -->
-      <div class="marquee" aria-hidden="true">
+      <div class="marquee" role="group" aria-label="Tech stack — hover or focus an item for details">
         <div class="marquee-track">
-          <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>PHP</span><i>✦</i><span>Bootstrap</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Figma</span><i>✦</i><span>UI / UX</span><i>✦</i>
-          <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>PHP</span><i>✦</i><span>Bootstrap</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Figma</span><i>✦</i><span>UI / UX</span><i>✦</i>
+          <button class="marquee-item" type="button" data-skill="html">HTML</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="css">CSS</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="js">JavaScript</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="python">Python</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="php">PHP</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="bootstrap">Bootstrap</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="git">Git</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="github">GitHub</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="figma">Figma</button><i aria-hidden="true">✦</i>
+          <button class="marquee-item" type="button" data-skill="html" aria-hidden="true" tabindex="-1">HTML</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="css" aria-hidden="true" tabindex="-1">CSS</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="js" aria-hidden="true" tabindex="-1">JavaScript</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="python" aria-hidden="true" tabindex="-1">Python</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="php" aria-hidden="true" tabindex="-1">PHP</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="bootstrap" aria-hidden="true" tabindex="-1">Bootstrap</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="git" aria-hidden="true" tabindex="-1">Git</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="github" aria-hidden="true" tabindex="-1">GitHub</button><i aria-hidden="true">✦</i><button class="marquee-item" type="button" data-skill="figma" aria-hidden="true" tabindex="-1">Figma</button><i aria-hidden="true">✦</i>
         </div>
+      </div>
+      <div class="tech-tip" id="techTip" hidden>
+        <p class="tech-tip-head"><b></b><span></span></p>
+        <p class="tech-tip-desc" id="techTipDesc"></p>
+        <p class="tech-tip-count"></p>
+        <a class="tech-tip-link" href="#skills">See it in Skills <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
 
       <!-- =============== About =============== -->
@@ -267,42 +273,51 @@
           </div>
 
           <div class="skills-grid">
-            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+            <button class="skill-card spot reveal" type="button" data-cat="lang" data-skill="html" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/html.webp" alt="" loading="lazy" />
-              <div><b>HTML5</b><small>Markup</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <span class="skill-card-text"><b>HTML5</b><small>Markup</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="lang" data-skill="css" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/css.webp" alt="" loading="lazy" />
-              <div><b>CSS3</b><small>Styling</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <span class="skill-card-text"><b>CSS3</b><small>Styling</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="lang" data-skill="js" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/js.webp" alt="" loading="lazy" />
-              <div><b>JavaScript</b><small>Interactivity</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <span class="skill-card-text"><b>JavaScript</b><small>Interactivity</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="lang" data-skill="python" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/python.webp" alt="" loading="lazy" />
-              <div><b>Python</b><small>Scripting</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <span class="skill-card-text"><b>Python</b><small>Scripting</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="lang" data-skill="php" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/php.webp" alt="" loading="lazy" />
-              <div><b>PHP</b><small>Back-end</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="framework" data-tilt>
+              <span class="skill-card-text"><b>PHP</b><small>Back-end</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="framework" data-skill="bootstrap" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/bootstrap.webp" alt="" loading="lazy" />
-              <div><b>Bootstrap</b><small>CSS Framework</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <span class="skill-card-text"><b>Bootstrap</b><small>CSS Framework</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="tool" data-skill="git" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/git.webp" alt="" loading="lazy" />
-              <div><b>Git</b><small>Version control</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <span class="skill-card-text"><b>Git</b><small>Version control</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="tool" data-skill="github" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/github.webp" alt="" loading="lazy" />
-              <div><b>GitHub</b><small>Collaboration</small></div>
-            </div>
-            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <span class="skill-card-text"><b>GitHub</b><small>Collaboration</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
+            <button class="skill-card spot reveal" type="button" data-cat="tool" data-skill="figma" aria-haspopup="dialog" data-tilt>
               <img src="assets/icon/figma.webp" alt="" loading="lazy" />
-              <div><b>Figma</b><small>UI / UX Design</small></div>
-            </div>
+              <span class="skill-card-text"><b>Figma</b><small>UI / UX Design</small></span>
+              <i class="fa-solid fa-plus skill-card-more" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -514,6 +529,27 @@
         <p class="modal-kind"></p>
         <div class="modal-text"></div>
         <div class="project-actions modal-actions"></div>
+      </div>
+    </dialog>
+
+    <!-- =============== Skill modal =============== -->
+    <dialog class="modal skill-modal" id="skillModal" aria-labelledby="skillModalTitle">
+      <button class="icon-btn modal-close" type="button" aria-label="Close" data-close><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body">
+        <header class="skill-modal-head">
+          <img src="" alt="" width="56" height="56" />
+          <div>
+            <h3 id="skillModalTitle"></h3>
+            <p class="modal-kind"></p>
+          </div>
+        </header>
+        <p class="skill-modal-def"></p>
+        <h4 class="skill-modal-label">How I use it</h4>
+        <p class="skill-modal-use"></p>
+        <div class="skill-modal-projects">
+          <h4 class="skill-modal-label"></h4>
+          <ul></ul>
+        </div>
       </div>
     </dialog>
 

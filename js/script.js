@@ -318,6 +318,316 @@
     });
   });
 
+  /* ---------- Tech info (shared by the marquee tooltip and the skill modal) ---------- */
+  // Title/subtitle come from the matching skill card; `tag` is the label used in project tags
+  const techInfo = {
+    html: {
+      tag: "HTML",
+      def: "The markup language that gives every web page its structure: headings, text, images, links.",
+      desc: "Semantic markup and accessibility first, styling second.",
+    },
+    css: {
+      tag: "CSS",
+      def: "The styling language that controls how a page looks: layout, colors, fonts, animation.",
+      desc: "Grid, custom properties and animation — this whole site is built without a CSS framework.",
+    },
+    js: {
+      tag: "JavaScript",
+      def: "The programming language of the browser, used to make pages interactive.",
+      desc: "Vanilla JS for interaction, modals and fetching data — including the live Proker OSIS app.",
+    },
+    python: {
+      def: "A general-purpose language known for readable code, used for scripting, data and automation.",
+      desc: "Small scripts to automate tasks and sharpen my problem-solving.",
+    },
+    php: {
+      def: "A server-side language that generates pages and handles data like forms and databases.",
+      desc: "Back-end basics: handling forms and simple CRUD.",
+    },
+    bootstrap: {
+      def: "A CSS framework of ready-made components and a grid for building responsive layouts quickly.",
+      desc: "Quick prototyping before writing my own CSS.",
+    },
+    git: {
+      def: "A version control system that tracks every change to code, so you can review history and undo mistakes.",
+      desc: "Small, focused commits and a branch per feature.",
+    },
+    github: {
+      def: "A platform for hosting Git repositories online and collaborating on code with others.",
+      desc: "Where all my projects live, including team work on Sici.",
+    },
+    figma: {
+      def: "A browser-based design tool for creating interfaces, wireframes and prototypes.",
+      desc: "Wireframes and mockups before code, designed mobile-first.",
+    },
+  };
+  // projects whose tag list includes `tag`
+  const projectsUsing = (tag) =>
+    tag ? $$(".project").filter((p) => $$(".tags li", p).some((li) => li.textContent.trim() === tag)) : [];
+
+  /* ---------- Tech marquee: slow down, explain, jump to Skills ---------- */
+  const marquee = $(".marquee");
+  const tip = $("#techTip");
+  if (marquee && tip) {
+    const track = $(".marquee-track", marquee);
+    const tipTitle = $(".tech-tip-head b", tip);
+    const tipKind = $(".tech-tip-head span", tip);
+    const tipDesc = $(".tech-tip-desc", tip);
+    const tipCount = $(".tech-tip-count", tip);
+    const tipLink = $(".tech-tip-link", tip);
+    const items = $$(".marquee-item", marquee);
+
+    /* --- ease the scroll speed instead of a hard freeze --- */
+    let anim = null;
+    let rate = 1;
+    let target = 1;
+    let rampRaf = 0;
+    const ramp = () => {
+      rate += (target - rate) * 0.12;
+      if (Math.abs(target - rate) < 0.01) rate = target;
+      anim.playbackRate = rate;
+      rampRaf = rate !== target ? requestAnimationFrame(ramp) : 0;
+    };
+    const setPaused = (paused) => {
+      anim = anim || (track.getAnimations ? track.getAnimations()[0] : null);
+      if (!anim) {
+        marquee.classList.toggle("is-paused", paused); // no WAAPI (or reduced motion)
+        return;
+      }
+      target = paused ? 0 : 1;
+      if (!rampRaf) rampRaf = requestAnimationFrame(ramp);
+    };
+
+    /* --- tooltip --- */
+    let active = null;
+    let posRaf = 0;
+    let hideTimer = 0;
+    let hovering = false;
+    let lastPointer = "mouse";
+
+    const position = () => {
+      if (!active) return;
+      const r = active.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+      const gap = 14;
+      const cx = r.left + r.width / 2;
+      const left = Math.min(Math.max(cx - w / 2, 16), innerWidth - w - 16);
+      const header = parseFloat(getComputedStyle(root).getPropertyValue("--header-h")) || 72;
+      const below = r.top - h - gap < header + 8;
+      tip.classList.toggle("is-below", below);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${below ? r.bottom + gap : r.top - h - gap}px`;
+      tip.style.setProperty("--arrow-x", `${Math.min(Math.max(cx - left, 16), w - 16)}px`);
+      posRaf = requestAnimationFrame(position); // item keeps drifting while the marquee slows
+    };
+
+    const show = (item) => {
+      clearTimeout(hideTimer);
+      setPaused(true);
+      if (active === item) return;
+      active?.classList.remove("is-active");
+      active?.removeAttribute("aria-describedby");
+      active = item;
+      item.classList.add("is-active");
+      item.setAttribute("aria-describedby", "techTipDesc");
+      marquee.classList.add("has-active");
+
+      const key = item.dataset.skill;
+      const info = techInfo[key] || {};
+      const card = $(`.skill-card[data-skill="${key}"]`);
+      tipTitle.textContent = card ? $("b", card).textContent : item.textContent;
+      tipKind.textContent = card ? $("small", card).textContent : "";
+      tipDesc.textContent = info.desc || "";
+      const used = projectsUsing(info.tag).length;
+      tipCount.textContent = `▸ Used in ${used} project${used === 1 ? "" : "s"}`;
+      tipCount.hidden = used === 0;
+      tipLink.hidden = !card;
+
+      tip.hidden = false;
+      cancelAnimationFrame(posRaf);
+      position();
+      requestAnimationFrame(() => tip.classList.add("is-open"));
+    };
+
+    const hide = () => {
+      clearTimeout(hideTimer);
+      cancelAnimationFrame(posRaf);
+      tip.classList.remove("is-open");
+      marquee.classList.remove("has-active");
+      active?.classList.remove("is-active");
+      active?.removeAttribute("aria-describedby");
+      active = null;
+      setPaused(false);
+      setTimeout(() => {
+        if (!active) tip.hidden = true;
+      }, 250);
+    };
+    const scheduleHide = () => {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (!hovering && !marquee.contains(document.activeElement)) hide();
+      }, 160);
+    };
+
+    const goTo = (key) => {
+      const card = $(`.skill-card[data-skill="${key}"]`);
+      if (!card) return;
+      hide();
+      const all = $('.skill-filters .chip[data-filter="all"]');
+      if (all && !all.classList.contains("active")) all.click();
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      // pulse once the card is actually on screen
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          card.classList.remove("is-pinged");
+          void card.offsetWidth; // restart the animation if clicked twice
+          card.classList.add("is-pinged");
+        },
+        { threshold: 0.6 }
+      );
+      io.observe(card);
+    };
+
+    // hover (mouse / pen)
+    const enterZone = (e) => {
+      if (e.pointerType === "touch") return;
+      hovering = true;
+      clearTimeout(hideTimer);
+      setPaused(true);
+    };
+    const leaveZone = (e) => {
+      if (e.pointerType === "touch") return;
+      hovering = false;
+      scheduleHide();
+    };
+    marquee.addEventListener("pointerenter", enterZone);
+    marquee.addEventListener("pointerleave", leaveZone);
+    tip.addEventListener("pointerenter", enterZone);
+    tip.addEventListener("pointerleave", leaveZone);
+
+    items.forEach((item) => {
+      item.addEventListener("pointerdown", (e) => (lastPointer = e.pointerType));
+      item.addEventListener("pointerover", (e) => {
+        lastPointer = e.pointerType;
+        if (e.pointerType !== "touch") show(item);
+      });
+      // keyboard focus only — a tap/click also focuses, but is handled by click
+      item.addEventListener("focus", () => {
+        let kb = true;
+        try {
+          kb = item.matches(":focus-visible");
+        } catch (err) {
+          /* old browser: treat as keyboard */
+        }
+        if (kb) show(item);
+      });
+      item.addEventListener("click", () => {
+        // touch: first tap explains, second tap on the same item jumps
+        if (lastPointer === "touch" && active !== item) show(item);
+        else goTo(item.dataset.skill);
+      });
+    });
+
+    marquee.addEventListener("focusout", (e) => {
+      if (!marquee.contains(e.relatedTarget) && !tip.contains(e.relatedTarget)) scheduleHide();
+    });
+
+    tipLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (active) goTo(active.dataset.skill);
+    });
+
+    // tap/click anywhere else closes it
+    document.addEventListener("pointerdown", (e) => {
+      if (active && !marquee.contains(e.target) && !tip.contains(e.target)) {
+        hovering = false;
+        hide();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && active) {
+        const wasFocused = marquee.contains(document.activeElement);
+        hide();
+        if (wasFocused) document.activeElement.blur();
+      }
+    });
+  }
+
+  /* ---------- Skill modal ---------- */
+  const skillModal = $("#skillModal");
+  if (skillModal && typeof skillModal.showModal === "function") {
+    const sImg = $(".skill-modal-head img", skillModal);
+    const sTitle = $("#skillModalTitle", skillModal);
+    const sKind = $(".modal-kind", skillModal);
+    const sDef = $(".skill-modal-def", skillModal);
+    const sUse = $(".skill-modal-use", skillModal);
+    const sProjects = $(".skill-modal-projects", skillModal);
+    const sProjLabel = $(".skill-modal-label", sProjects);
+    const sList = $("ul", sProjects);
+    const catLabel = (cat) => $(`.skill-filters .chip[data-filter="${cat}"]`)?.textContent.trim() || "";
+
+    const openSkill = (card) => {
+      const info = techInfo[card.dataset.skill] || {};
+      const name = $("b", card).textContent;
+      sImg.src = $("img", card).getAttribute("src");
+      sTitle.textContent = name;
+      sKind.textContent = [$("small", card).textContent, catLabel(card.dataset.cat)].filter(Boolean).join(" · ");
+      sDef.textContent = info.def || "";
+      sUse.textContent = info.desc || "";
+
+      const used = projectsUsing(info.tag);
+      sProjects.hidden = used.length === 0;
+      sProjLabel.textContent = `Projects with ${info.tag || name}`;
+      sList.replaceChildren(
+        ...used.map((p) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "skill-modal-project";
+          const title = document.createElement("span");
+          title.textContent = $("h3", p).textContent;
+          btn.append(title);
+          const status = $(".project-kind .status", p);
+          if (status) {
+            const st = document.createElement("small");
+            st.textContent = status.textContent;
+            btn.append(st);
+          }
+          btn.insertAdjacentHTML("beforeend", '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>');
+          btn.addEventListener("click", () => {
+            skillModal.close();
+            const details = $(`[data-open="${p.dataset.project}"]`);
+            if (details && !details.hidden) details.click();
+            else p.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          });
+          li.append(btn);
+          return li;
+        })
+      );
+
+      skillModal.showModal();
+      skillModal.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    };
+
+    $$(".skill-card").forEach((card) => card.addEventListener("click", () => openSkill(card)));
+
+    skillModal.addEventListener("close", () => {
+      // a project modal may have just opened from inside this one — keep the page locked then
+      if (!$("dialog[open]")) document.body.style.overflow = "";
+    });
+    $("[data-close]", skillModal)?.addEventListener("click", () => skillModal.close());
+    skillModal.addEventListener("click", (e) => {
+      if (e.target === skillModal) skillModal.close();
+    });
+  } else {
+    $$(".skill-card-more").forEach((i) => (i.hidden = true));
+  }
+
   /* ---------- Project modal ---------- */
   const projects = {
     "proker-osis": {
