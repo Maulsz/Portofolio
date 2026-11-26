@@ -1,25 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO -->
     <title>Mario Habib Maulana | Web Developer Portfolio</title>
-
     <meta
       name="description"
       content="Portfolio website of Mario Habib Maulana, a Web Developer student passionate about Frontend Development, UI/UX Design, and modern web development."
     />
-
     <meta name="author" content="Mario Habib Maulana" />
-
     <meta
       name="keywords"
       content="Mario Habib Maulana, MaulVerse, Portfolio, Web Developer, Frontend Developer, UI UX Designer, HTML, CSS, JavaScript"
     />
-
+    <meta name="theme-color" content="#07090a" />
     <link rel="canonical" href="https://maulverse.vercel.app/" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maulverse.vercel.app/" />
+    <meta property="og:title" content="Mario Habib Maulana | Web Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Frontend developer & UI/UX enthusiast from Makassar, Indonesia. Building modern, responsive, clutter-free web experiences."
+    />
+    <meta property="og:image" content="https://maulverse.vercel.app/assets/image/minecraft-style-about.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Google Search Console Verification -->
     <meta
@@ -27,419 +35,394 @@
       content="lJWP3YxTyq9hrWdxYPEAawwCxEmOaf8IFQ8uc4kf520"
     />
 
-    <link rel="stylesheet" href="css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mario Habib Maulana",
+        "alternateName": "MaulVerse",
+        "url": "https://maulverse.vercel.app/",
+        "jobTitle": "Frontend Web Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Makassar", "addressCountry": "ID" },
+        "sameAs": ["https://github.com/Maul-ind", "https://t.me/Maulario"]
+      }
+    </script>
 
+    <!-- Apply saved theme before paint to avoid flash -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("mv-theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
     />
-
+    <link rel="stylesheet" href="css/style.css" />
     <link rel="icon" type="image/png" href="assets/icon/logo.png" />
+    <link rel="apple-touch-icon" href="assets/icon/logo.png" />
   </head>
+
   <body>
-    <!-- bg -->
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- bg -->
-    <!-- ===============Navbar================ -->
-    <header class="dekstop-nav">
-      <div class="nav-links">
-        <a href="#home" class="active">
-          <i class="fa-regular fa-house"></i>
-          <span>Home</span>
+    <!-- Scroll progress + cursor glow -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- =============== Header =============== -->
+    <header class="site-header" id="siteHeader">
+      <a href="#home" class="brand" aria-label="MaulVerse — back to top">
+        <img src="assets/icon/logo.webp" alt="" width="32" height="32" />
+        <span>Maul<b>Verse</b></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active" data-section="home">
+          <i class="fa-regular fa-house"></i><span>Home</span>
         </a>
-
-        <a href="#aboutme">
-          <i class="fa-regular fa-user"></i>
-          <span>About Me</span>
+        <a href="#about" class="nav-link" data-section="about">
+          <i class="fa-regular fa-user"></i><span>About</span>
         </a>
-
-        <a href="#projects">
-          <i class="fa-regular fa-file-lines"></i>
-          <span>Project</span>
+        <a href="#skills" class="nav-link" data-section="skills">
+          <i class="fa-solid fa-layer-group"></i><span>Skills</span>
         </a>
+        <a href="#projects" class="nav-link" data-section="projects">
+          <i class="fa-regular fa-file-lines"></i><span>Projects</span>
+        </a>
+        <a href="#contact" class="nav-link" data-section="contact">
+          <i class="fa-regular fa-paper-plane"></i><span>Contact</span>
+        </a>
+      </nav>
 
-        <a href="#footer">
-          <i class="fa-regular fa-paper-plane"></i>
-          <span>Contact</span>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <i class="fa-solid fa-moon"></i>
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <a href="https://wa.me/6289630129806" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary hide-sm">
+          Let's talk
         </a>
       </div>
     </header>
 
-    <nav class="mobile-nav">
-      <div class="nav-links">
-        <a href="#home">
-          <i class="fa-regular fa-house"></i>
-        </a>
+    <main id="main">
+      <!-- =============== Hero =============== -->
+      <section class="hero" id="home">
+        <canvas class="pixel-field" id="pixelField" aria-hidden="true"></canvas>
+        <div class="hero-glow" aria-hidden="true"></div>
 
-        <a href="#aboutme">
-          <i class="fa-regular fa-user"></i>
-        </a>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-hello reveal">Hello, I'm</p>
+            <h1 class="hero-name reveal" aria-label="Mario Habib Maulana">
+              <span class="split" data-text="Mario Habib"></span>
+              <span class="split accent" data-text="Maulana"></span>
+            </h1>
 
-        <a href="#projects">
-          <i class="fa-regular fa-file-lines"></i>
-        </a>
+            <p class="hero-role reveal">
+              <span class="mono">&lt;</span><span id="typing" class="typing"></span><span class="caret" aria-hidden="true"></span><span class="mono">/&gt;</span>
+            </p>
 
-        <a href="#footer">
-          <i class="fa-regular fa-paper-plane"></i>
-        </a>
-      </div>
-    </nav>
-    <!-- ===============Navbar================ -->
+            <p class="hero-lead reveal">
+              A web developer student who loves building clean, intuitive and
+              responsive interfaces — and is always driven to learn and produce
+              top-tier work.
+            </p>
 
-    <!-- =============== Hero Section ================ -->
-    <section class="hero" id="home">
-      <!-- Background -->
-      <div class="hero-bg">
-        <span class="glow glow-1"></span>
-        <span class="glow glow-2"></span>
-        <span class="glow glow-3"></span>
-      </div>
-      <div class="hero-container">
-        <!-- Left -->
-        <div class="hero-content reveal reveal-hero">
-          <span class="hero-badge"> Hello I'm </span>
+            <div class="hero-cta reveal">
+              <a href="#projects" class="btn btn-primary magnetic">
+                Explore Projects <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="btn btn-ghost magnetic">
+                <i class="fa-regular fa-paper-plane"></i> Contact Me
+              </a>
+            </div>
 
-          <h1>
-            Mario Habib
-            <span>Maulana</span>
-          </h1>
-
-          <p>Highlights your drive to learn and produce top-tier work</p>
-
-          <h2 id="typing"></h2>
-
-          <div class="hero-button">
-            <a href="#projects" class="btn-primary"> Explore Project </a>
+            <ul class="socials reveal" aria-label="Social links">
+              <li><a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer">GitHub<i class="fa-solid fa-arrow-right ext"></i></a></li>
+              <li><a href="https://www.instagram.com/terbullzz?igsh=emt1M3psNnRlaHlr" target="_blank" rel="noopener noreferrer">Instagram<i class="fa-solid fa-arrow-right ext"></i></a></li>
+              <li><a href="https://t.me/Maulario" target="_blank" rel="noopener noreferrer">Telegram<i class="fa-solid fa-arrow-right ext"></i></a></li>
+            </ul>
           </div>
 
-          <div class="hero-social">
-            <div class="social-list">
-              <a
-                href="https://github.com/Maul-ind"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-github"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/terbullzz?igsh=emt1M3psNnRlaHlr"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-instagram"></i>
-              </a>
-              <a href="#">
-                <i class="fa-brands fa-linkedin-in"></i>
-              </a>
-              <a
-                href="https://t.me/Maulario"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-telegram"></i
-              ></a>
+          <figure class="hero-visual reveal">
+            <div class="portrait" data-tilt>
+              <img
+                src="assets/image/hero.webp"
+                alt="Mario Habib Maulana"
+                width="900"
+                height="1600"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span>Makassar, Indonesia</span>
+              <span>RPL — SMKIT Ibnul Qayyim</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+          <span class="mouse"><span></span></span>
+        </a>
+      </section>
+
+      <!-- =============== Marquee =============== -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>PHP</span><i>✦</i><span>Bootstrap</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Figma</span><i>✦</i><span>UI / UX</span><i>✦</i>
+          <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>PHP</span><i>✦</i><span>Bootstrap</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Figma</span><i>✦</i><span>UI / UX</span><i>✦</i>
+        </div>
+      </div>
+
+      <!-- =============== About =============== -->
+      <section class="section" id="about">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-meta"><span>01</span><span>About</span></div>
+            <h2>Who am I?</h2>
+          </header>
+
+          <div class="bento">
+            <figure class="bento-card bento-photo spot reveal">
+              <img
+                src="assets/image/about.webp"
+                alt="Mario playing volleyball at school, wearing jersey number 0"
+                width="1600"
+                height="904"
+                loading="lazy"
+              />
+            </figure>
+
+            <article class="bento-card bento-bio spot reveal">
+              <p>
+                Hello! I'm <strong>Mario Habib Maulana</strong>, a Web Developer
+                (RPL) student at <strong>SMKIT Ibnul Qayyim Makassar</strong>
+                with a deep passion for front-end development, UI/UX design,
+                and back-end development.
+              </p>
+              <p>
+                I believe a great interface is one that is both highly
+                functional and completely intuitive. That's why I specialize in
+                building modern, responsive, clutter-free web applications using
+                HTML, CSS and JavaScript — crafting clean, minimalist digital
+                experiences that put users first.
+              </p>
+              <p class="bio-end">Let's make the web a better-looking place!</p>
+            </article>
+
+            <div class="bento-card stat spot reveal">
+              <b><span class="count" data-to="16">0</span></b>
+              <small>Years old</small>
+            </div>
+            <div class="bento-card stat spot reveal">
+              <b><span class="count" data-to="9">0</span>+</b>
+              <small>Tools &amp; tech</small>
+            </div>
+            <div class="bento-card stat spot reveal">
+              <b><span class="count" data-to="2">0</span></b>
+              <small>Shipped projects</small>
+            </div>
+            <div class="bento-card stat spot reveal">
+              <b class="stat-text">Makassar</b>
+              <small>Indonesia</small>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Right -->
-        <div class="hero-image reveal">
-          <div class="image-box">
-            <img src="assets/image/minecraft-style-hero.jpeg" alt="Profile" />
-            <!-- 
-            <div class="hero-add"></div>
-            <div class="circle one"></div>
-            <div class="circle two"></div> -->
+      <!-- =============== Skills =============== -->
+      <section class="section" id="skills">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-meta"><span>02</span><span>Skills</span></div>
+            <h2>Tools I build with</h2>
+            <p>The stack I use day to day for building and shipping on the web.</p>
+          </header>
+
+          <div class="skill-filters reveal" role="tablist" aria-label="Filter skills">
+            <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="chip" data-filter="lang" role="tab" aria-selected="false">Languages</button>
+            <button class="chip" data-filter="framework" role="tab" aria-selected="false">Frameworks</button>
+            <button class="chip" data-filter="tool" role="tab" aria-selected="false">Tools</button>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <img src="assets/icon/html.webp" alt="" loading="lazy" />
+              <div><b>HTML5</b><small>Markup</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <img src="assets/icon/css.webp" alt="" loading="lazy" />
+              <div><b>CSS3</b><small>Styling</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <img src="assets/icon/js.webp" alt="" loading="lazy" />
+              <div><b>JavaScript</b><small>Interactivity</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <img src="assets/icon/python.webp" alt="" loading="lazy" />
+              <div><b>Python</b><small>Scripting</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="lang" data-tilt>
+              <img src="assets/icon/php.webp" alt="" loading="lazy" />
+              <div><b>PHP</b><small>Back-end</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="framework" data-tilt>
+              <img src="assets/icon/bootstrap.webp" alt="" loading="lazy" />
+              <div><b>Bootstrap</b><small>CSS Framework</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <img src="assets/icon/git.webp" alt="" loading="lazy" />
+              <div><b>Git</b><small>Version control</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <img src="assets/icon/github.webp" alt="" loading="lazy" />
+              <div><b>GitHub</b><small>Collaboration</small></div>
+            </div>
+            <div class="skill-card spot reveal" data-cat="tool" data-tilt>
+              <img src="assets/icon/figma.webp" alt="" loading="lazy" />
+              <div><b>Figma</b><small>UI / UX Design</small></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- =============== Hero Section ================ -->
+      </section>
 
-    <!-- =============== About Me ================ -->
-    <section id="aboutme">
-      <div class="about-bg">
-        <span class="about-glow about-glow-1"></span>
-        <span class="about-glow about-glow-2"></span>
-        <span class="about-glow about-glow-3"></span>
-      </div>
+      <!-- =============== Projects =============== -->
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-meta"><span>03</span><span>Projects</span></div>
+            <h2>Featured works</h2>
+            <p>Some of the projects I've built during my learning journey as a student and web developer.</p>
+          </header>
 
-      <div class="about-card">
-        <div class="about-title reveal">
-          <span>About Me</span>
-          <h2>Who Am I?</h2>
-        </div>
-
-        <div class="about-body">
-          <div class="about-info">
-            <div class="about-header">
-              <div class="about-photo reveal">
-                <img
-                  src="assets/image/minecraft-style-about.jpeg"
-                  alt="Profile"
-                />
-              </div>
-
-              <div class="about-text reveal">
-                <p class="about-desc">
-                  Hello! I'm Mario Habib Maulana, a Web Developer (RPL) student
-                  at SMKIT Ibnul Qayyim Makassar with a deep passion for
-                  front-end development, UI/UX design, and back-end development.
-                  I believe that a great interface is one that is both highly
-                  functional and completely intuitive. That's why I specialize
-                  in building modern, responsive, and clutter-free web
-                  applications using HTML, CSS, and JavaScript. My primary focus
-                  is on crafting clean, minimalist digital experiences that
-                  prioritize user satisfaction. Let's make the web a
-                  better-looking place!
+          <div class="projects">
+            <!-- Fazzilet -->
+            <article class="project reveal" data-project="fazzilet">
+              <a class="project-media" href="https://student-arc.github.io/Fazzilet-Landing-Page/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Fazzilet live demo">
+                <img src="assets/projects-img/fazzilet.webp" alt="Fazzilet landing page preview" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">01</span>
+                <h3>Fazzilet</h3>
+                <p class="project-kind">E-commerce landing page</p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                </ul>
+                <p>
+                  A minimalist cosmetic e-commerce platform offering premium beauty
+                  brands like Wardah, Kahf and Emina, with a seamless direct
+                  ordering system.
                 </p>
-
-                <div class="info-list">
-                  <div class="info-box">
-                    <i class="fa-solid fa-cake-candles"></i>
-                    <div>
-                      <small>Age</small>
-                      <h4>16 Years</h4>
-                    </div>
-                  </div>
-
-                  <div class="info-box">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <div>
-                      <small>Location</small>
-                      <h4>Indonesia, Makassar</h4>
-                    </div>
-                  </div>
-
-                  <div class="info-box">
-                    <i class="fa-solid fa-code"></i>
-                    <div>
-                      <small>Focus</small>
-                      <h4>Frontend Developer</h4>
-                    </div>
-                  </div>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://student-arc.github.io/Fazzilet-Landing-Page/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/Student-arc/Fazzilet-Landing-Page.git" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> Source</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="fazzilet">Details <i class="fa-solid fa-plus"></i></button>
                 </div>
               </div>
+            </article>
+
+            <!-- Sici -->
+            <article class="project reverse reveal" data-project="sici">
+              <a class="project-media" href="https://sici-dev.github.io/Sici/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Sici live demo">
+                <img src="assets/projects-img/sici.webp" alt="Sici Islamic learning platform preview" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">02</span>
+                <h3>Sici</h3>
+                <p class="project-kind">Educational web platform · Team project</p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
+                </ul>
+                <p>
+                  A collaborative school project built to support Islamic
+                  learning — helping Hafidz keep up their Murojaah routine and
+                  guiding beginners who are learning to read the Quran.
+                </p>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://sici-dev.github.io/Sici/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/sici-dev/Sici.git" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="sici">Details <i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="more-projects reveal">
+            <p>More experiments live on my GitHub.</p>
+            <a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+              <i class="fa-brands fa-github"></i> View GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== Contact =============== -->
+      <section class="section contact" id="contact">
+        <div class="container">
+          <div class="contact-card spot reveal">
+            <div class="contact-glow" aria-hidden="true"></div>
+            <h2>Let's bring your ideas <span class="accent">to life</span> together.</h2>
+            <p>Have an exciting project or want to discuss a new idea? Don't hesitate to reach out.</p>
+
+            <a href="https://wa.me/6289630129806" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg magnetic">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+
+            <div class="contact-links">
+              <a href="https://github.com/Maul-ind" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="fa-brands fa-github"></i><span><small>GitHub</small>Maul-ind</span><i class="fa-solid fa-arrow-right ext arrow"></i>
+              </a>
+              <a href="https://t.me/Maulario" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="fa-brands fa-telegram"></i><span><small>Telegram</small>@Maulario</span><i class="fa-solid fa-arrow-right ext arrow"></i>
+              </a>
+              <a href="https://www.instagram.com/terbullzz?igsh=emt1M3psNnRlaHlr" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <i class="fa-brands fa-instagram"></i><span><small>Instagram</small>@terbullzz</span><i class="fa-solid fa-arrow-right ext arrow"></i>
+              </a>
             </div>
           </div>
         </div>
-        <!-- Tech Stack -->
+      </section>
+    </main>
 
-        <div class="tech-stack reveal">
-          <h3>Tech Skills</h3>
-
-          <div class="tech-list">
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/html.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/css-3.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/js.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/Python.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/php gila.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/bootstrap.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/Git.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/Github.png" /></a>
-            </div>
-
-            <div class="tech-card">
-              <a href=""><img src="assets/icon/FIgma.png" /></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- =============== About Me ================ -->
-
-    <!-- =============== Projects ================ -->
-    <section id="projects">
-      <div class="projects-bg">
-        <span class="projects-glow projects-glow-1"></span>
-        <span class="projects-glow projects-glow-2"></span>
-      </div>
-
-      <div class="projects-container">
-        <div class="projects-title reveal">
-          <span>Projects</span>
-          <h2>Featured Works</h2>
-          <p>
-            Some of the projects I've built during my learning journey as a
-            Student and Web Developer.
-          </p>
-        </div>
-
-        <div class="project-list">
-          <!-- Card 1 -->
-          <article class="project-card reveal">
-            <div class="project-image">
-              <img
-                src="assets/projects-img/Poster Fazzilet.png"
-                alt="Fazzilet Project"
-              />
-            </div>
-
-            <div class="project-body">
-              <h3>Fazzilet</h3>
-
-              <div class="project-tech">
-                <div class="project-tech">
-                  <span><img src="assets/icon/html.png" alt="" />HTML</span>
-                  <span><img src="assets/icon/css-3.png" alt="" />CSS</span>
-                  <!-- <span><img src="assets/icon/js.png" alt="" />JavaScript</span> -->
-                </div>
-                <!-- <span>JavaScript</span> -->
-                <!-- <span>Responsive</span> -->
-              </div>
-
-              <p>
-                Cosmetic Fazzilet is a minimalist e-commerce platform offering
-                premium beauty brands like Wardah, Kahf, and Emina with a
-                seamless direct ordering system. Meanwhile, Sici is a
-                collaborative school project functioning as an educational web
-                platform to support Hafidz in their Murojaah routines and assist
-                beginners in learning to read the Quran. Both web projects
-                showcase practical, user-centric digital solutions for
-                streamlined shopping and accessible interactive learning.
-              </p>
-
-              <div class="project-action">
-                <a
-                  href="https://github.com/Student-arc/Fazzilet-Landing-Page.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-solid fa-code"></i>Source Code</a
-                >
-                <a
-                  href="https://student-arc.github.io/Fazzilet-Landing-Page/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-regular fa-eye"></i>Demo</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="project-card reveal">
-            <div class="project-image">
-              <img
-                src="assets/projects-img/Poster Sici.png"
-                alt="Sici Project"
-              />
-            </div>
-
-            <div class="project-body">
-              <h3>Sici</h3>
-
-              <div class="project-tech">
-                <span><img src="assets/icon/html.png" alt="" />HTML</span>
-                <span><img src="assets/icon/css-3.png" alt="" />CSS</span>
-                <span><img src="assets/icon/js.png" alt="" />JavaScript</span>
-              </div>
-
-              <p>
-                Sici is a collaborative school web project designed as an
-                educational platform to support Islamic learning. The website
-                provides dedicated digital tools to help Hafidz effectively
-                track and maintain their Murojaah (Quran memorization revision)
-                routines. Furthermore, Sici serves as a welcoming and accessible
-                resource hub for beginners who are just starting their journey
-                to learn how to read the Quran.
-              </p>
-
-              <div class="project-action">
-                <a
-                  href="https://github.com/sici-dev/Sici.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github"></i>Github</a
-                >
-                <a
-                  href="https://sici-dev.github.io/Sici/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-regular fa-eye"></i>Demo</a
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- =============== Projects ================ -->
-
-    <!-- =============== Footer ================ -->
-    <footer id="footer" class="reveal">
-      <div class="footer-bg">
-        <span class="footer-glow footer-glow-1"></span>
-        <span class="footer-glow footer-glow-2"></span>
-      </div>
-      <div class="footer-container">
-        <div class="footer-title reveal">
-          <h2>Let's Bring Your Ideas to Life Together</h2>
-          <p>
-            Have an exciting project or want to discuss a new idea? Don't
-            hesitate to reach out.
-          </p>
-        </div>
-
-        <div class="footer-btn-wrapper reveal">
-          <a
-            href="https://wa.me/6289630129806"
-            class="footer-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-brands fa-whatsapp"></i>
-            Contact Me
-          </a>
-        </div>
-
-        <div class="footer-social reveal">
-          <a
-            href="https://github.com/Maul-ind"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="fa-brands fa-github"></i
-          ></a>
-          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a
-            href="https://t.me/Maulario"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><i class="fa-brands fa-telegram"></i
-          ></a>
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-
-        <div class="footer-bottom">
-          <p>
-            © 2026 Mario Habib Maulana. Crafted with HTML, CSS & JavaScript.
-          </p>
-        </div>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Mario Habib Maulana. Crafted with HTML, CSS &amp; JavaScript.</p>
+        <a href="#home" class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
       </div>
     </footer>
-    <!-- =============================== -->
-    <script src="js/script.js"></script>
-    <!-- =============================== -->
+
+    <!-- =============== Project modal =============== -->
+    <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-close" type="button" aria-label="Close" data-close><i class="fa-solid fa-xmark"></i></button>
+      <img class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <p class="modal-kind"></p>
+        <div class="modal-text"></div>
+        <div class="project-actions modal-actions"></div>
+      </div>
+    </dialog>
+
+
+    <script src="js/script.js" defer></script>
   </body>
 </html>
