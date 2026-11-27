@@ -63,7 +63,9 @@ portofolio/
 └── README.md
 ```
 
-> `assets/icon/logo.png` dan `assets/image/minecraft-style-about.jpeg` sengaja tetap disimpan dalam format lama. Yang pertama dipakai sebagai favicon dan ikon di iPhone, yang kedua sebagai gambar preview link (`og:image`). Sebagian crawler, seperti preview link di WhatsApp, belum selalu bisa membaca WebP.
+> **Logo** adalah "Pixel M": huruf M yang disusun dari kotak-kotak pixel, senada dengan latar pixel di hero. Di navbar, logo ditanam langsung sebagai SVG inline (`fill="currentColor"`) supaya warnanya ikut tema terang/gelap, dan pixel-pixelnya melompat bergelombang saat di-hover. Favicon memakai `assets/icon/favicon.svg` (tile teal dengan M gelap supaya menonjol di antara tab), dengan cadangan `favicon-32.png` dan `apple-touch-icon.png` (180px, untuk ikon di iPhone).
+>
+> `assets/image/minecraft-style-about.jpeg` sengaja tetap disimpan dalam format JPEG karena dipakai sebagai gambar preview link (`og:image`). Sebagian crawler, seperti preview link di WhatsApp, belum selalu bisa membaca WebP.
 
 ## Menjalankan Secara Lokal
 

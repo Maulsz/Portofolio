@@ -443,16 +443,29 @@ body.has-cursor .cursor-glow {
   letter-spacing: -0.02em;
 }
 
-.brand img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  border-radius: 8px;
-  transition: transform 0.6s var(--ease);
+.brand-mark {
+  width: 30px;
+  height: auto;
+  color: var(--primary-2);
+  overflow: visible;
 }
 
-.brand:hover img {
-  transform: rotate(-12deg) scale(1.08);
+:root[data-theme="light"] .brand-mark {
+  color: var(--primary);
+}
+
+.brand-mark rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* pixels hop in a wave, left → right */
+.brand:hover .brand-mark rect {
+  animation: pxHop 0.5s var(--ease) calc(var(--i) * 18ms) both;
+}
+
+@keyframes pxHop {
+  40% { transform: translateY(-3px) scale(1.12); }
 }
 
 .brand b {
