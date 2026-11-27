@@ -58,12 +58,13 @@ portofolio/
 │   └── projects-img/   # Screenshot proyek (.webp)
 ├── docs/
 │   └── preview.webp    # Gambar preview untuk README ini
+├── favicon.ico         # Favicon cadangan untuk crawler & browser lama
 ├── robots.txt          # Aturan untuk crawler mesin pencari
 ├── sitemap.xml         # Peta halaman untuk mesin pencari
 └── README.md
 ```
 
-> **Logo** adalah "Pixel M": huruf M yang disusun dari kotak-kotak pixel, senada dengan latar pixel di hero. Di navbar, logo ditanam langsung sebagai SVG inline (`fill="currentColor"`) supaya warnanya ikut tema terang/gelap, dan pixel-pixelnya melompat bergelombang saat di-hover. Favicon memakai `assets/icon/favicon.svg` (tile teal dengan M gelap supaya menonjol di antara tab), dengan cadangan `favicon-32.png` dan `apple-touch-icon.png` (180px, untuk ikon di iPhone).
+> **Logo** adalah "Pixel M": huruf M yang disusun dari kotak-kotak pixel, senada dengan latar pixel di hero. Di navbar, logo ditanam langsung sebagai SVG inline (`fill="currentColor"`) supaya warnanya ikut tema terang/gelap, dan pixel-pixelnya melompat bergelombang saat di-hover. Favicon memakai `assets/icon/favicon.svg` (tile teal dengan M gelap supaya menonjol di antara tab), dengan cadangan `favicon-32.png`, `favicon-192.png` (kelipatan 48px, sesuai saran Google untuk ikon di hasil pencarian), `favicon.ico` di folder utama (dicek otomatis oleh crawler), dan `apple-touch-icon.png` (180px, untuk ikon di iPhone).
 >
 > `assets/image/minecraft-style-about.jpeg` sengaja tetap disimpan dalam format JPEG karena dipakai sebagai gambar preview link (`og:image`). Sebagian crawler, seperti preview link di WhatsApp, belum selalu bisa membaca WebP.
 
