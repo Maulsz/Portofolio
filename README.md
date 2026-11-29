@@ -213,7 +213,7 @@ Kartu skill adalah `<button>`. Saat diklik, popup `#skillModal` (elemen `<dialog
 - **Certifications, Organization, Competitions** dibuat otomatis dari `js/experience-data.js` (objek `window.experienceData`). Fungsi kecil `el()` membuat elemen dan selalu mengisi teks lewat `textContent`, jadi isi data tidak bisa menyisipkan HTML.
 - Tanggal `"2026-03"` diubah jadi `Mar 2026` oleh `fmtDate()`.
 - **Placeholder**: item dengan `placeholder: true` hanya ditampilkan kalau halaman dibuka secara lokal (`file:`, `localhost`, `127.0.0.1`, atau IP jaringan rumah seperti `192.168.x.x`). Di web online item itu disaring.
-- Grup dan tab filter yang kosong disembunyikan. Kalau hanya tersisa satu kategori, seluruh bar filter ikut disembunyikan. Angka di tab dan di judul grup dihitung otomatis.
+- Tab filter selalu tampil. Grup yang kosong disembunyikan di tab **All**; kalau tab kategori yang kosong diklik, muncul pesan kosong (`.xp-empty`, teksnya di objek `EMPTY` di `js/script.js`). Angka di judul grup dihitung otomatis (tab filter tidak memakai angka).
 - Kode ini dijalankan **sebelum** blok scroll reveal, supaya kartu yang dibuat JS juga mendapat animasi muncul.
 
 ### 13. Popup detail proyek
@@ -342,10 +342,10 @@ certifications: [
 ```
 
 1. Simpan gambar (sertifikat, logo organisasi, foto lomba) sebagai `.webp` di `assets/experience/`.
-2. Ganti isi item contoh dengan data asli, lalu **hapus baris `placeholder: true`**. Selama baris itu masih ada, item hanya terlihat di laptop dan disembunyikan di web online.
+2. Kategori yang masih kosong (`[]`) menyimpan template item sebagai komentar di dalam array-nya. Salin template itu, hapus tanda `//`, lalu isi. Kalau mau coba-coba tampilan dulu, tambahkan `placeholder: true`: item hanya terlihat di laptop dan disembunyikan di web online. Hapus baris itu setelah datanya asli.
 3. Urutan di layar mengikuti urutan di file, jadi taruh yang terbaru paling atas.
 4. Teks yang tampil di web ditulis dalam Bahasa Inggris, supaya seragam dengan isi web lainnya.
-5. Kategori yang belum punya data asli otomatis tidak muncul di web online, jadi tidak ada tab kosong.
+5. Kategori yang belum punya data tetap punya tab filter. Kalau diklik, muncul kotak "Coming soon" (teksnya di objek `EMPTY` di `js/script.js`). Di tab **All**, grup kosong disembunyikan.
 
 ## Untuk AI / Agent
 

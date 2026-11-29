@@ -243,17 +243,17 @@
       $(".xp-group-count", g).textContent = pad(n);
       g.hidden = n === 0;
     });
-    xpChips.forEach((chip) => {
-      const f = chip.dataset.filter;
-      if (f === "all") return;
-      const n = counts[f] || 0;
-      chip.hidden = n === 0; // no items → no tab
-      const cnt = $(".chip-count", chip);
-      if (cnt) cnt.textContent = n;
-    });
-    // only one category with content? the tabs add nothing, hide the whole bar
-    const xpFilterBar = $(".xp-filters", xpSection);
-    if (xpFilterBar) xpFilterBar.hidden = xpChips.filter((c) => !c.hidden && c.dataset.filter !== "all").length < 2;
+    // a tab with nothing in it yet shows a short "coming soon" note instead of a blank area
+    const EMPTY = {
+      certifications: "Certifications will be added here soon.",
+      organizations: "Organization experience will be added here soon.",
+      competitions: "Competitions will be added here soon.",
+      projects: "Projects will be added here soon.",
+    };
+    const emptyEl = el("p", "xp-empty");
+    emptyEl.hidden = true;
+    emptyEl.setAttribute("role", "status");
+    groupsEls[groupsEls.length - 1]?.after(emptyEl);
 
     xpChips.forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -266,6 +266,11 @@
         groupsEls.forEach((g) => {
           g.hidden = (counts[g.dataset.group] || 0) === 0 || (f !== "all" && g.dataset.group !== f);
         });
+        const empty = f !== "all" && !(counts[f] > 0);
+        emptyEl.hidden = !empty;
+        if (empty) {
+          emptyEl.replaceChildren(icon("fa-solid fa-hourglass-half"), el("strong", "", "Coming soon"), el("span", "", EMPTY[f] || "Stay tuned."));
+        }
       });
     });
   }

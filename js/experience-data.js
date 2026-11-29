@@ -12,12 +12,15 @@
    - Gambar taruh di assets/experience/ dalam format .webp.
    - Urutan di layar = urutan di file ini (taruh yang terbaru paling atas).
 
-   PLACEHOLDER
+   KATEGORI KOSONG
+   - Array kosong [] = tab filternya tetap ada, tapi isinya pesan
+     "Coming soon". Template tiap kategori ada di dalam array-nya
+     sebagai komentar, tinggal salin lalu isi.
+
+   PLACEHOLDER (opsional, buat coba-coba tampilan)
    - Item dengan `placeholder: true` HANYA muncul saat web dibuka
-     di laptop (Live Server / buka file langsung).
-   - Di web online (Vercel) item placeholder disembunyikan. Kalau satu
-     kategori isinya placeholder semua, tab filternya juga hilang.
-   - Setelah diganti data asli, HAPUS baris `placeholder: true`.
+     di laptop (Live Server / buka file langsung), disembunyikan di
+     web online. Setelah diganti data asli, HAPUS baris itu.
 
    Teks yang tampil di web pakai Bahasa Inggris.
    ========================================================= */
@@ -33,39 +36,22 @@ window.experienceData = {
      link        : link credential / verifikasi (opsional — kosong = tombol hilang)
   */
   certifications: [
-    {
-      title: "Certificate title goes here",
-      issuer: "Issuer name",
-      date: "2026-08",
-      description: "One line about what this certificate covers.",
-      image: "",
-      link: "https://example.com",
-      placeholder: true,
-    },
-    {
-      title: "Another certificate title",
-      issuer: "Issuer name",
-      date: "2026-03",
-      description: "One line about what this certificate covers.",
-      image: "",
-      link: "https://example.com",
-      placeholder: true,
-    },
-    {
-      title: "Third certificate title",
-      issuer: "Issuer name",
-      date: "2026-01",
-      description: "No credential link? The button is simply hidden.",
-      image: "",
-      link: "",
-      placeholder: true,
-    },
+    // Masih kosong → di web tab "Certifications" tampil "Coming soon".
+    // Untuk menambah, salin template ini ke atas (hapus tanda //):
+    // {
+    //   title: "Certificate title",
+    //   issuer: "Issuer name",
+    //   date: "2026-08",
+    //   description: "One line about what this certificate covers.",
+    //   image: "assets/experience/cert-name.webp",
+    //   link: "https://...",
+    // },
   ],
 
   /* ---------- Organizations ----------
      role         : jabatan, contoh "Head of IT Division" (wajib)
      organization : nama organisasi, contoh "OSIS SMKIT Ibnul Qayyim" (wajib)
-     start        : mulai, "YYYY-MM" (wajib)
+     start        : mulai, "YYYY-MM" atau cuma tahun "YYYY" (wajib)
      end          : selesai, "YYYY-MM" — kosongkan "" kalau masih aktif (tampil "Present")
      points       : 1–3 poin tugas / pencapaian (opsional)
      logo         : logo organisasi, contoh "assets/experience/osis.webp"
@@ -73,22 +59,20 @@ window.experienceData = {
   */
   organizations: [
     {
-      role: "Role / Position",
-      organization: "Organization name",
-      start: "2025-07",
-      end: "",
-      points: ["What you were responsible for.", "Something you organized or achieved."],
+      role: "Student Council President",
+      organization: "OSIS SMKIT Ibnul Qayyim Makassar",
+      start: "2026",
+      end: "2027",
+      points: [],
       logo: "",
-      placeholder: true,
     },
     {
-      role: "Role / Position",
-      organization: "Organization name",
-      start: "2024-07",
-      end: "2025-06",
-      points: ["What you were responsible for."],
+      role: "Coordinator, Leadership & Sports Division",
+      organization: "OSIS SMKIT Ibnul Qayyim Makassar",
+      start: "2025",
+      end: "2026",
+      points: [],
       logo: "",
-      placeholder: true,
     },
   ],
 
@@ -103,25 +87,16 @@ window.experienceData = {
      link        : link pengumuman / project lomba (opsional — ada = tombol "Details")
   */
   competitions: [
-    {
-      title: "Competition name",
-      organizer: "Organizer",
-      date: "2026-10",
-      result: "1st Place",
-      description: "One or two lines: what you built or did, and with whom.",
-      photo: "",
-      link: "",
-      placeholder: true,
-    },
-    {
-      title: "Competition name",
-      organizer: "Organizer",
-      date: "2026-05",
-      result: "Finalist",
-      description: "One or two lines: what you built or did, and with whom.",
-      photo: "",
-      link: "",
-      placeholder: true,
-    },
+    // Masih kosong → di web tab "Competitions" tampil "Coming soon".
+    // Untuk menambah, salin template ini ke atas (hapus tanda //):
+    // {
+    //   title: "Competition name",
+    //   organizer: "Organizer",
+    //   date: "2026-10",
+    //   result: "1st Place",
+    //   description: "One or two lines: what you built or did, and with whom.",
+    //   photo: "assets/experience/lomba-name.webp",
+    //   link: "https://...",
+    // },
   ],
 };

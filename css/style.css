@@ -1596,15 +1596,32 @@ i.ext {
   margin-bottom: 40px;
 }
 
-.chip .chip-count {
-  margin-left: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
+.xp-group:not([hidden]) ~ .xp-group:not([hidden]) {
+  margin-top: 88px;
 }
 
-.xp-group + .xp-group {
-  margin-top: 88px;
+.xp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--text-3);
+  font-size: 15px;
+  text-align: center;
+}
+
+.xp-empty i {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.xp-empty strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text);
 }
 
 .xp-group-head {
@@ -1816,7 +1833,7 @@ a.xp-thumb:hover img {
     flex: none;
   }
 
-  .xp-group + .xp-group {
+  .xp-group:not([hidden]) ~ .xp-group:not([hidden]) {
     margin-top: 64px;
   }
 }
