@@ -1104,27 +1104,17 @@ i.ext {
   max-width: 680px;
 }
 
-.section-meta {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-3);
-}
-
-.section-meta span:first-child {
+/* section heading: one word in the title gets the accent color */
+.section-head .hl {
   color: var(--primary-2);
 }
 
-:root[data-theme="light"] .section-meta span:first-child {
+:root[data-theme="light"] .section-head .hl {
   color: var(--primary);
 }
 
 .section-head h2,
 .contact-card h2 {
-  margin-top: 28px;
   font-family: var(--font-display);
   font-size: clamp(34px, 5vw, 56px);
   line-height: 1.05;
@@ -1637,12 +1627,6 @@ i.ext {
   font-family: var(--font-display);
   font-size: 22px;
   letter-spacing: -0.02em;
-}
-
-.xp-group-count {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-3);
 }
 
 .xp-grid {

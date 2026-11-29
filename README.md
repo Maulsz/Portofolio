@@ -16,6 +16,7 @@ Halo! Saya **Mario Habib Maulana** (Maul), siswa RPL di **SMKIT Ibnul Qayyim Mak
 - [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
 - [Penjelasan JavaScript](#penjelasan-javascript)
 - [SEO: `sitemap.xml`, `robots.txt`, dan Meta Tag](#seo-sitemapxml-robotstxt-dan-meta-tag)
+- [Judul Section](#judul-section)
 - [Menambah Proyek Baru](#menambah-proyek-baru)
 - [Menambah Sertifikat, Organisasi & Lomba](#menambah-sertifikat-organisasi--lomba)
 - [Untuk AI / Agent](#untuk-ai--agent)
@@ -213,7 +214,7 @@ Kartu skill adalah `<button>`. Saat diklik, popup `#skillModal` (elemen `<dialog
 - **Certifications, Organization, Competitions** dibuat otomatis dari `js/experience-data.js` (objek `window.experienceData`). Fungsi kecil `el()` membuat elemen dan selalu mengisi teks lewat `textContent`, jadi isi data tidak bisa menyisipkan HTML.
 - Tanggal `"2026-03"` diubah jadi `Mar 2026` oleh `fmtDate()`.
 - **Placeholder**: item dengan `placeholder: true` hanya ditampilkan kalau halaman dibuka secara lokal (`file:`, `localhost`, `127.0.0.1`, atau IP jaringan rumah seperti `192.168.x.x`). Di web online item itu disaring.
-- Tab filter selalu tampil. Grup yang kosong disembunyikan di tab **All**; kalau tab kategori yang kosong diklik, muncul pesan kosong (`.xp-empty`, teksnya di objek `EMPTY` di `js/script.js`). Angka di judul grup dihitung otomatis (tab filter tidak memakai angka).
+- Tab filter selalu tampil. Grup yang kosong disembunyikan di tab **All**; kalau tab kategori yang kosong diklik, muncul pesan kosong (`.xp-empty`, teksnya di objek `EMPTY` di `js/script.js`). Tab filter dan judul grup tidak memakai angka.
 - Kode ini dijalankan **sebelum** blok scroll reveal, supaya kartu yang dibuat JS juga mendapat animasi muncul.
 
 ### 13. Popup detail proyek
@@ -314,6 +315,10 @@ Sitemap ini sudah didaftarkan di **Google Search Console**, dan kepemilikan doma
 | `meta name="google-site-verification"`      | Verifikasi kepemilikan di Google Search Console                        |
 
 ---
+
+## Judul Section
+
+Judul `<h2>` setiap section (About, Skills, Experience) punya satu kata berwarna aksen lewat `<span class="hl">...</span>`. Tanpa nomor, label, atau garis. Pilih satu kata saja per judul.
 
 ## Menambah Proyek Baru
 

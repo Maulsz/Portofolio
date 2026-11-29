@@ -228,7 +228,6 @@
       },
     };
 
-    const pad = (n) => String(n).padStart(2, "0");
     const counts = { projects: $$(".project", xpSection).length };
     Object.entries(renderers).forEach(([key, render]) => {
       const items = visible(data[key]);
@@ -240,7 +239,6 @@
     const xpChips = $$(".xp-filters .chip", xpSection);
     groupsEls.forEach((g) => {
       const n = counts[g.dataset.group] || 0;
-      $(".xp-group-count", g).textContent = pad(n);
       g.hidden = n === 0;
     });
     // a tab with nothing in it yet shows a short "coming soon" note instead of a blank area
@@ -468,7 +466,8 @@
   }
 
   /* ---------- Skill filter ---------- */
-  const chips = $$(".skill-filters .chip");
+  // scoped to #skills: the Experience filter bar reuses the .skill-filters class for its look
+  const chips = $$("#skills .skill-filters .chip");
   const skills = $$(".skill-card");
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -638,7 +637,7 @@
       const card = $(`.skill-card[data-skill="${key}"]`);
       if (!card) return;
       hide();
-      const all = $('.skill-filters .chip[data-filter="all"]');
+      const all = $('#skills .skill-filters .chip[data-filter="all"]');
       if (all && !all.classList.contains("active")) all.click();
       card.focus({ preventScroll: true });
       card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
@@ -732,7 +731,7 @@
     const sProjects = $(".skill-modal-projects", skillModal);
     const sProjLabel = $(".skill-modal-label", sProjects);
     const sList = $("ul", sProjects);
-    const catLabel = (cat) => $(`.skill-filters .chip[data-filter="${cat}"]`)?.textContent.trim() || "";
+    const catLabel = (cat) => $(`#skills .skill-filters .chip[data-filter="${cat}"]`)?.textContent.trim() || "";
 
     const openSkill = (card) => {
       const info = techInfo[card.dataset.skill] || {};
