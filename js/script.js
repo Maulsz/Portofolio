@@ -294,7 +294,8 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      // touch: start a bit before the card enters, so it isn't still fading in mid-swipe
+      { threshold: 0.12, rootMargin: finePointer ? "0px 0px -40px 0px" : "0px 0px 60px 0px" }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
@@ -346,7 +347,12 @@
     indicator.style.opacity = "1";
   };
 
+  let activeId = null;
   const setActive = (id) => {
+    // only touch the DOM when the section actually changes — measuring the
+    // indicator every scroll frame forced a layout and made mobile scroll stutter
+    if (id === activeId) return;
+    activeId = id;
     links.forEach((l) => {
       const on = l.dataset.section === id;
       l.classList.toggle("active", on);
@@ -926,10 +932,17 @@
       rgb = root.dataset.theme === "light" ? "13,148,136" : "45,212,191";
     };
 
+    let lastW = 0;
+    let lastH = 0;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = hero.clientWidth;
       const h = hero.clientHeight;
+      // mobile fires "resize" whenever the URL bar slides in/out while scrolling;
+      // rebuilding the canvas then caused a hitch + reshuffled twinkles
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -965,8 +978,15 @@
       }
     };
 
-    const loop = () => {
-      draw();
+    // touch screens have no hover glow, only the slow twinkle — ~30fps is plenty
+    // and leaves the main thread free while scrolling
+    const frameGap = finePointer ? 0 : 33;
+    let lastFrame = 0;
+    const loop = (now = performance.now()) => {
+      if (now - lastFrame >= frameGap) {
+        lastFrame = now;
+        draw();
+      }
       if (visible && !reduceMotion) raf = requestAnimationFrame(loop);
     };
 

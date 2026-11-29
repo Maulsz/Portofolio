@@ -77,6 +77,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
+  /* no blue flash on tap (mobile) — buttons/links have their own states */
+  -webkit-tap-highlight-color: transparent;
   /* keep the scrollbar's space reserved, so locking scroll for a modal
      doesn't shift the whole page sideways */
   scrollbar-gutter: stable;
@@ -2248,6 +2250,25 @@ a.xp-thumb:hover img {
     0 0 0 1px rgba(13, 148, 136, 0.3),
     0 0 16px -6px rgba(13, 148, 136, 0.28),
     0 16px 32px -22px rgba(13, 148, 136, 0.4);
+}
+
+/* touch screens: scrolling is faster and the stagger made cards pop in
+   late — shorter travel, quicker fade, tighter delay */
+@media (hover: none), (pointer: coarse) {
+  .reveal {
+    transform: translateY(16px);
+    transition-duration: 0.6s;
+    transition-delay: calc(var(--d, 0s) * 0.5);
+  }
+
+  .xp-card.reveal {
+    transition:
+      opacity 0.6s var(--ease) calc(var(--d, 0s) * 0.5),
+      transform 0.6s var(--ease) calc(var(--d, 0s) * 0.5),
+      border-color 0.45s ease,
+      box-shadow 0.6s var(--ease),
+      translate 0.6s var(--ease);
+  }
 }
 
 /* the name animates per-letter instead */
