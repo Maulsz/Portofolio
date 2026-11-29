@@ -17,6 +17,8 @@ Halo! Saya **Mario Habib Maulana** (Maul), siswa RPL di **SMKIT Ibnul Qayyim Mak
 - [Penjelasan JavaScript](#penjelasan-javascript)
 - [SEO: `sitemap.xml`, `robots.txt`, dan Meta Tag](#seo-sitemapxml-robotstxt-dan-meta-tag)
 - [Menambah Proyek Baru](#menambah-proyek-baru)
+- [Menambah Sertifikat, Organisasi & Lomba](#menambah-sertifikat-organisasi--lomba)
+- [Untuk AI / Agent](#untuk-ai--agent)
 
 ---
 
@@ -27,12 +29,13 @@ Website ini adalah portofolio pribadi satu halaman (_single page_) yang dibuat *
 | Section      | Isi                                                                                               |
 | ------------ | ------------------------------------------------------------------------------------------------- |
 | **Hero**     | Nama, role yang diketik otomatis, tombol CTA, link sosial, ajakan kontak, dan jam lokal Makassar  |
+| **Marquee**  | Deretan tech stack berjalan. Di-hover/tap: melambat, muncul tooltip, dan bisa lompat ke kartu Skills |
 | **About**    | Foto, bio singkat, dan angka-angka yang menghitung naik saat terlihat                             |
-| **Skills**   | Kartu tech stack yang bisa difilter (Languages / Frameworks / Tools)                              |
-| **Projects** | Jadwal Proker OSIS, Mangkasara, Jejak Nusa, Fazzilet, dan Sici, lengkap dengan demo, source code, dan popup detail |
+| **Skills**   | Kartu tech stack yang bisa difilter (Languages / Frameworks / Tools). Diklik: popup definisi, cara pakai, dan daftar proyek yang memakainya |
+| **Experience** | Tab filter **Projects** (Jadwal Proker OSIS, EARTHORA, Mangkasara, Jejak Nusa + popup detail), **Certifications**, **Organization**, dan **Competitions** |
 | **Contact**  | WhatsApp, GitHub, Telegram, dan Instagram                                                         |
 
-Fitur lain: mode terang/gelap, navbar dengan penanda section aktif (di HP berubah jadi tab bar di bawah layar), progress bar scroll, dan dukungan `prefers-reduced-motion` untuk pengguna yang mengaktifkan setelan "kurangi animasi".
+Fitur lain: mode terang/gelap, navbar dengan penanda section aktif (di HP berubah jadi tab bar di bawah layar), progress bar scroll, scrollbar custom yang ikut tema, dan dukungan `prefers-reduced-motion` untuk pengguna yang mengaktifkan setelan "kurangi animasi".
 
 ## Teknologi
 
@@ -51,16 +54,21 @@ portofolio/
 ├── css/
 │   └── style.css       # Semua styling, tema terang/gelap, dan responsive
 ├── js/
-│   └── script.js       # Semua interaksi (dijelaskan di bawah)
+│   ├── experience-data.js  # DATA sertifikat, organisasi & lomba (edit di sini)
+│   └── script.js           # Semua interaksi (dijelaskan di bawah)
 ├── assets/
 │   ├── icon/           # Logo dan ikon tech stack (.webp)
 │   ├── image/          # Foto hero & about (.webp)
-│   └── projects-img/   # Screenshot proyek (.webp)
+│   ├── projects-img/   # Screenshot proyek (.webp)
+│   └── experience/     # (buat saat perlu) gambar sertifikat, logo organisasi, foto lomba
 ├── docs/
 │   └── preview.webp    # Gambar preview untuk README ini
 ├── favicon.ico         # Favicon cadangan untuk crawler & browser lama
 ├── robots.txt          # Aturan untuk crawler mesin pencari
 ├── sitemap.xml         # Peta halaman untuk mesin pencari
+├── AGENTS.md           # Panduan untuk AI / agent yang mengerjakan repo ini
+├── CLAUDE.md           # Menunjuk ke AGENTS.md
+├── .gitignore          # Mengabaikan folder _draft/ (preview lokal)
 └── README.md
 ```
 
@@ -173,7 +181,42 @@ Semua dijalankan dari satu fungsi `onScroll`, yang dibatasi dengan `requestAnima
 
 Setiap kartu skill punya `data-cat` (`lang`, `framework`, `tool`). Saat tab filter diklik, kartu yang tidak cocok diberi kelas `dim` (redup dan grayscale), **tidak dihapus**, supaya layout grid tidak melompat. Atribut `aria-selected` ikut diperbarui untuk aksesibilitas.
 
-### 10. Popup detail proyek
+### 10. Marquee tech stack yang interaktif
+
+Setiap item di marquee adalah `<button data-skill="...">`. Set kedua (duplikat untuk efek loop) diberi `aria-hidden="true"` dan `tabindex="-1"` supaya tidak dibaca dua kali oleh screen reader.
+
+- **Melambat, bukan langsung berhenti**: animasi CSS diambil lewat `track.getAnimations()[0]`, lalu `playbackRate` digeser pelan-pelan ke `0` (dan kembali ke `1`) di dalam `requestAnimationFrame`. Kalau browser tidak mendukung, CSS memakai kelas `.is-paused` sebagai cadangan.
+- **Tooltip** (`#techTip`) diletakkan **di luar** `.marquee`, karena `.marquee` memakai `overflow: hidden` dan `mask-image` yang akan memotongnya. Posisinya dihitung dari `getBoundingClientRect()` item, dibatasi agar tidak keluar layar, dan pindah ke bawah item kalau tidak muat di atas.
+- **Mouse**: hover = tooltip, klik = scroll ke kartu Skills yang sesuai lalu kartu itu berkedip (`.is-pinged`). **Touch**: tap pertama = tooltip, tap kedua / link "See it in Skills" = scroll. **Keyboard**: fokus (`:focus-visible`) = tooltip, `Enter` = scroll, `Esc` = tutup.
+- Isi tooltip diambil dari objek `techInfo` (lihat poin 11), dan jumlah proyek dihitung otomatis dari tag di section Experience.
+
+### 11. Popup skill (`techInfo`)
+
+`techInfo` adalah **satu sumber data** untuk tooltip marquee dan popup skill:
+
+```js
+const techInfo = {
+  css: {
+    tag: "CSS", // teks tag di kartu proyek → untuk menghitung & mendaftar proyek
+    def: "The styling language that controls how a page looks: ...", // definisi singkat
+    desc: "Grid, custom properties and animation — ...", // "How I use it"
+  },
+  // ...
+};
+```
+
+Kartu skill adalah `<button>`. Saat diklik, popup `#skillModal` (elemen `<dialog>`) diisi: ikon dan nama dari kartu, definisi, "How I use it", lalu daftar proyek yang tag-nya cocok. Klik salah satu proyek → popup skill ditutup dan popup detail proyek dibuka. Scroll halaman hanya dibuka kembali kalau tidak ada `<dialog>` lain yang masih terbuka.
+
+### 12. Section Experience (data → kartu)
+
+- **Projects** tetap ditulis langsung di `index.html` (layout besar dengan screenshot).
+- **Certifications, Organization, Competitions** dibuat otomatis dari `js/experience-data.js` (objek `window.experienceData`). Fungsi kecil `el()` membuat elemen dan selalu mengisi teks lewat `textContent`, jadi isi data tidak bisa menyisipkan HTML.
+- Tanggal `"2026-03"` diubah jadi `Mar 2026` oleh `fmtDate()`.
+- **Placeholder**: item dengan `placeholder: true` hanya ditampilkan kalau halaman dibuka secara lokal (`file:`, `localhost`, `127.0.0.1`, atau IP jaringan rumah seperti `192.168.x.x`). Di web online item itu disaring.
+- Grup dan tab filter yang kosong disembunyikan. Kalau hanya tersisa satu kategori, seluruh bar filter ikut disembunyikan. Angka di tab dan di judul grup dihitung otomatis.
+- Kode ini dijalankan **sebelum** blok scroll reveal, supaya kartu yang dibuat JS juga mendapat animasi muncul.
+
+### 13. Popup detail proyek
 
 Data detail setiap proyek disimpan di objek `projects`:
 
@@ -188,7 +231,7 @@ const projects = {
     code: "https://github.com/Maulsz/Mangkasara",
     codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
   },
-  // jejak-nusa, fazzilet, sici ...
+  // proker-osis, earthora, jejak-nusa ...
 };
 ```
 
@@ -198,7 +241,7 @@ Tombol **Details** punya `data-open="mangkasara"`, yang menunjuk ke key di objek
 - Scroll halaman dikunci (`overflow: hidden`) selama popup terbuka.
 - Properti `demo` bersifat opsional. Kalau sebuah proyek belum di-deploy, tombol Live demo otomatis tidak ditampilkan dan tombol source code menjadi tombol utama.
 
-### 11. Latar pixel di hero
+### 14. Latar pixel di hero
 
 Latar kotak-kotak di hero digambar dengan **`<canvas>`**, terinspirasi dari gaya foto Minecraft di portofolio ini.
 
@@ -275,10 +318,38 @@ Sitemap ini sudah didaftarkan di **Google Search Console**, dan kepemilikan doma
 ## Menambah Proyek Baru
 
 1. Ambil screenshot proyeknya (disarankan 1600×900), convert ke `.webp`, lalu simpan di `assets/projects-img/`.
-2. Di `index.html`, salin salah satu blok `<article class="project ...">` di section `#projects`, lalu ganti gambar, judul, deskripsi, tag, dan link-nya. Gunakan kelas `reverse` secara selang-seling supaya posisi gambar bergantian kiri-kanan.
+2. Di `index.html`, salin salah satu blok `<article class="project ...">` di dalam grup `data-group="projects"` (section `#experience`), lalu ganti gambar, judul, deskripsi, tag, link, dan nomor urut (`project-index`). Gunakan kelas `reverse` secara selang-seling supaya posisi gambar bergantian kiri-kanan.
 3. Di `js/script.js`, tambahkan data proyek ke objek `projects` dengan key yang sama seperti `data-open` di tombol Details.
-4. Perbarui angka `data-to` pada kartu "Projects built" di section About (sekarang `5`).
-5. Perbarui `<lastmod>` di `sitemap.xml`.
+4. Tulis tag teknologi persis seperti yang lain (`HTML`, `CSS`, `JavaScript`), karena tag ini dipakai untuk menghitung jumlah proyek di tooltip marquee dan popup skill.
+5. Kalau jumlah repo di GitHub sudah jauh bertambah, perbarui `data-to` pada kartu "Projects on GitHub" di section About (sekarang `20`).
+6. Perbarui `<lastmod>` di `sitemap.xml`.
+
+## Menambah Sertifikat, Organisasi & Lomba
+
+Semuanya cukup diedit di **`js/experience-data.js`**. Tidak perlu menyentuh HTML. Setiap field sudah dijelaskan dengan komentar di file itu.
+
+```js
+certifications: [
+  {
+    title: "JavaScript Fundamentals",   // nama sertifikat
+    issuer: "Dicoding",                 // penerbit
+    date: "2026-03",                    // "YYYY-MM" → tampil "Mar 2026"
+    description: "One line about what it covers.",
+    image: "assets/experience/cert-js.webp", // opsional
+    link: "https://...",                // opsional, kosong = tombol hilang
+  },
+],
+```
+
+1. Simpan gambar (sertifikat, logo organisasi, foto lomba) sebagai `.webp` di `assets/experience/`.
+2. Ganti isi item contoh dengan data asli, lalu **hapus baris `placeholder: true`**. Selama baris itu masih ada, item hanya terlihat di laptop dan disembunyikan di web online.
+3. Urutan di layar mengikuti urutan di file, jadi taruh yang terbaru paling atas.
+4. Teks yang tampil di web ditulis dalam Bahasa Inggris, supaya seragam dengan isi web lainnya.
+5. Kategori yang belum punya data asli otomatis tidak muncul di web online, jadi tidak ada tab kosong.
+
+## Untuk AI / Agent
+
+Aturan kerja, konvensi kode, dan preferensi pemilik repo untuk AI/agent ada di [`AGENTS.md`](AGENTS.md).
 
 ---
 

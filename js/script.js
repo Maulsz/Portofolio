@@ -111,6 +111,165 @@
     }
   }
 
+  /* ---------- Experience: render cards from js/experience-data.js + filter ----------
+     Runs before "Scroll reveal" so the generated cards get the reveal animation too. */
+  const xpSection = $("#experience");
+  if (xpSection) {
+    const data = window.experienceData || {};
+    // placeholders only show on a local preview, never on the live site
+    const isLocal =
+      location.protocol === "file:" ||
+      /^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)?$/.test(location.hostname);
+    const visible = (list) => (Array.isArray(list) ? list : []).filter((it) => it && (!it.placeholder || isLocal));
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const fmtDate = (ym) => {
+      const [y, m] = String(ym || "").split("-");
+      return y ? (MONTHS[+m - 1] ? `${MONTHS[+m - 1]} ${y}` : y) : "";
+    };
+    // tiny element builder — text always goes in as textContent (no HTML injection)
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const icon = (cls) => {
+      const i = el("i", cls);
+      i.setAttribute("aria-hidden", "true");
+      return i;
+    };
+    const linkBtn = (href, iconCls, label) => {
+      const a = el("a", "btn btn-sm btn-ghost");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.append(icon(iconCls), ` ${label}`);
+      return a;
+    };
+    const card = (item) => {
+      const c = el("article", "xp-card spot reveal");
+      if (item.placeholder) c.append(el("span", "xp-placeholder", "Placeholder"));
+      return c;
+    };
+    const headRow = (iconCls, imgSrc, title, meta) => {
+      const row = el("div", "xp-head");
+      const badge = el("span", "xp-icon");
+      if (imgSrc) {
+        const img = el("img");
+        img.src = imgSrc;
+        img.alt = "";
+        img.loading = "lazy";
+        badge.append(img);
+      } else badge.append(icon(iconCls));
+      const text = el("div");
+      text.append(el("h4", "", title), el("p", "xp-meta", meta));
+      row.append(badge, text);
+      return row;
+    };
+
+    const renderers = {
+      certifications: (it) => {
+        const c = card(it);
+        const thumb = el(it.image ? "a" : "div", "xp-thumb");
+        if (it.image) {
+          thumb.href = it.image;
+          thumb.target = "_blank";
+          thumb.rel = "noopener noreferrer";
+          thumb.setAttribute("aria-label", `Open certificate image: ${it.title}`);
+          const img = el("img");
+          img.src = it.image;
+          img.alt = `${it.title} certificate`;
+          img.loading = "lazy";
+          thumb.append(img);
+        } else thumb.append(icon("fa-solid fa-award"));
+        const body = el("div", "xp-card-body");
+        body.append(el("p", "xp-meta", [it.issuer, fmtDate(it.date)].filter(Boolean).join(" · ")), el("h4", "", it.title));
+        if (it.description) body.append(el("p", "xp-desc", it.description));
+        if (it.link) {
+          const actions = el("div", "project-actions");
+          actions.append(linkBtn(it.link, "fa-solid fa-arrow-up-right-from-square", "View credential"));
+          body.append(actions);
+        }
+        c.append(thumb, body);
+        return c;
+      },
+      organizations: (it) => {
+        const c = card(it);
+        const body = el("div", "xp-card-body");
+        body.append(headRow("fa-solid fa-people-group", it.logo, it.role, it.organization));
+        if (it.points?.length) {
+          const ul = el("ul", "xp-points");
+          it.points.forEach((p) => ul.append(el("li", "", p)));
+          body.append(ul);
+        }
+        body.append(el("p", "xp-meta", `${fmtDate(it.start)} — ${it.end ? fmtDate(it.end) : "Present"}`));
+        c.append(body);
+        return c;
+      },
+      competitions: (it) => {
+        const c = card(it);
+        const body = el("div", "xp-card-body");
+        body.append(headRow("fa-solid fa-trophy", "", it.title, [it.organizer, fmtDate(it.date)].filter(Boolean).join(" · ")));
+        if (it.result) {
+          const award = el("span", "xp-award");
+          award.append(icon("fa-solid fa-medal"), ` ${it.result}`);
+          body.append(award);
+        }
+        if (it.description) body.append(el("p", "xp-desc", it.description));
+        if (it.photo || it.link) {
+          const actions = el("div", "project-actions");
+          if (it.photo) actions.append(linkBtn(it.photo, "fa-regular fa-image", "See photo"));
+          if (it.link) actions.append(linkBtn(it.link, "fa-solid fa-arrow-up-right-from-square", "Details"));
+          body.append(actions);
+        }
+        c.append(body);
+        return c;
+      },
+    };
+
+    const pad = (n) => String(n).padStart(2, "0");
+    const counts = { projects: $$(".project", xpSection).length };
+    Object.entries(renderers).forEach(([key, render]) => {
+      const items = visible(data[key]);
+      counts[key] = items.length;
+      $(`[data-list="${key}"]`, xpSection)?.append(...items.map(render));
+    });
+
+    const groupsEls = $$(".xp-group", xpSection);
+    const xpChips = $$(".xp-filters .chip", xpSection);
+    groupsEls.forEach((g) => {
+      const n = counts[g.dataset.group] || 0;
+      $(".xp-group-count", g).textContent = pad(n);
+      g.hidden = n === 0;
+    });
+    xpChips.forEach((chip) => {
+      const f = chip.dataset.filter;
+      if (f === "all") return;
+      const n = counts[f] || 0;
+      chip.hidden = n === 0; // no items → no tab
+      const cnt = $(".chip-count", chip);
+      if (cnt) cnt.textContent = n;
+    });
+    // only one category with content? the tabs add nothing, hide the whole bar
+    const xpFilterBar = $(".xp-filters", xpSection);
+    if (xpFilterBar) xpFilterBar.hidden = xpChips.filter((c) => !c.hidden && c.dataset.filter !== "all").length < 2;
+
+    xpChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const f = chip.dataset.filter;
+        xpChips.forEach((c) => {
+          const on = c === chip;
+          c.classList.toggle("active", on);
+          c.setAttribute("aria-selected", String(on));
+        });
+        groupsEls.forEach((g) => {
+          g.hidden = (counts[g.dataset.group] || 0) === 0 || (f !== "all" && g.dataset.group !== f);
+        });
+      });
+    });
+  }
+
   /* ---------- Scroll reveal (with stagger) ---------- */
   const revealEls = $$(".reveal");
   // stagger siblings that share a parent
@@ -354,7 +513,7 @@
     },
     github: {
       def: "A platform for hosting Git repositories online and collaborating on code with others.",
-      desc: "Where all my projects live, including team work on Sici.",
+      desc: "Where all my projects live — 20+ public repos, from school tasks to live apps.",
     },
     figma: {
       def: "A browser-based design tool for creating interfaces, wireframes and prototypes.",
@@ -648,6 +807,24 @@
       code: "https://github.com/Maulsz/proker-osis-iqis",
       codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
     },
+    earthora: {
+      title: "EARTHORA",
+      kind: "Environmental education platform · Live",
+      img: "assets/projects-img/earthora.webp",
+      html: `
+        <p>EARTHORA explains five connected environmental challenges — climate change, deforestation, ocean pollution, biodiversity loss and air pollution — with sourced data, then turns them into simple everyday actions.</p>
+        <p>It's also a frontend learning project: plain HTML, CSS and vanilla JavaScript (ES modules), no framework, no build tools and no backend, with a "nature journal" look — numbered chapters, captioned photos and field-note annotations.</p>
+        <ul>
+          <li>Issue tabs with keyboard navigation and links to related articles</li>
+          <li>Sourced statistics from the WMO, FAO, OECD, WWF and WHO</li>
+          <li>Articles rendered from JS data, with live search and category filters</li>
+          <li>Article detail in a <code>&lt;dialog&gt;</code> modal with its sources</li>
+          <li>Responsive editorial grid tested from 320 to 1920px, reduced-motion support</li>
+        </ul>`,
+      demo: "https://earthora-chi.vercel.app",
+      code: "https://github.com/Maulsz/earthOra",
+      codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
+    },
     mangkasara: {
       title: "Mangkasara",
       kind: "Culinary encyclopedia · In progress",
@@ -679,38 +856,6 @@
         </ul>`,
       demo: "https://maulsz.github.io/Jejak-Nusa/",
       code: "https://github.com/Maulsz/Jejak-Nusa",
-      codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
-    },
-    fazzilet: {
-      title: "Fazzilet",
-      kind: "Cosmetic e-commerce landing page",
-      img: "assets/projects-img/fazzilet.webp",
-      html: `
-        <p>Cosmetic Fazzilet is a minimalist e-commerce platform offering premium beauty brands like Wardah, Kahf and Emina, with a seamless direct ordering system.</p>
-        <p>The focus was a clean, distraction-free storefront that makes browsing products and placing an order feel quick and effortless.</p>
-        <ul>
-          <li>Minimal, product-first layout</li>
-          <li>Direct ordering flow</li>
-          <li>Responsive across devices — built with HTML &amp; CSS</li>
-        </ul>`,
-      demo: "https://student-arc.github.io/Fazzilet-Landing-Page/",
-      code: "https://github.com/Student-arc/Fazzilet-Landing-Page.git",
-      codeLabel: '<i class="fa-solid fa-code"></i> Source',
-    },
-    sici: {
-      title: "Sici",
-      kind: "Educational web platform · Collaborative school project",
-      img: "assets/projects-img/sici.webp",
-      html: `
-        <p>Sici is a collaborative school web project designed as an educational platform to support Islamic learning.</p>
-        <p>The website provides dedicated digital tools to help Hafidz effectively track and maintain their Murojaah (Quran memorization revision) routines. Sici also serves as a welcoming, accessible resource hub for beginners who are just starting their journey to learn how to read the Quran.</p>
-        <ul>
-          <li>Murottal audio, Hijaiyah letters &amp; Tajwid books</li>
-          <li>Daily Quran verse highlight</li>
-          <li>Built as a team with HTML, CSS &amp; JavaScript</li>
-        </ul>`,
-      demo: "https://sici-dev.github.io/Sici/",
-      code: "https://github.com/sici-dev/Sici.git",
       codeLabel: '<i class="fa-brands fa-github"></i> GitHub',
     },
   };

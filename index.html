@@ -101,8 +101,8 @@
         <a href="#skills" class="nav-link" data-section="skills">
           <i class="fa-solid fa-layer-group"></i><span>Skills</span>
         </a>
-        <a href="#projects" class="nav-link" data-section="projects">
-          <i class="fa-regular fa-file-lines"></i><span>Projects</span>
+        <a href="#experience" class="nav-link" data-section="experience">
+          <i class="fa-regular fa-file-lines"></i><span>Experience</span>
         </a>
         <a href="#contact" class="nav-link" data-section="contact">
           <i class="fa-regular fa-paper-plane"></i><span>Contact</span>
@@ -145,7 +145,7 @@
             </p>
 
             <div class="hero-cta reveal">
-              <a href="#projects" class="btn btn-primary magnetic">
+              <a href="#experience" class="btn btn-primary magnetic">
                 Explore Projects <i class="fa-solid fa-arrow-right"></i>
               </a>
               <a href="#contact" class="btn btn-ghost magnetic">
@@ -248,8 +248,8 @@
               <small>Tools &amp; tech</small>
             </div>
             <div class="bento-card stat spot reveal">
-              <b><span class="count" data-to="5">0</span></b>
-              <small>Projects built</small>
+              <b><span class="count" data-to="20">0</span>+</b>
+              <small>Projects on GitHub</small>
             </div>
             <div class="bento-card stat spot reveal">
               <b class="stat-text">Makassar</b>
@@ -325,16 +325,28 @@
         </div>
       </section>
 
-      <!-- =============== Projects =============== -->
-      <section class="section" id="projects">
+      <!-- =============== Experience =============== -->
+      <section class="section" id="experience">
         <div class="container">
           <header class="section-head reveal">
-            <div class="section-meta"><span>03</span><span>Projects</span></div>
-            <h2>Featured works</h2>
-            <p>Some of the projects I've built during my learning journey as a student and web developer.</p>
+            <div class="section-meta"><span>03</span><span>Experience</span></div>
+            <h2>What I've built &amp; earned</h2>
+            <p>Projects, certificates, organizations and competitions from my journey as a student and web developer.</p>
           </header>
 
-          <div class="projects">
+          <!-- Tabs for empty groups are hidden by JS -->
+          <div class="skill-filters xp-filters reveal" role="tablist" aria-label="Filter experience">
+            <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="chip" data-filter="projects" role="tab" aria-selected="false">Projects<span class="chip-count"></span></button>
+            <button class="chip" data-filter="certifications" role="tab" aria-selected="false">Certifications<span class="chip-count"></span></button>
+            <button class="chip" data-filter="organizations" role="tab" aria-selected="false">Organization<span class="chip-count"></span></button>
+            <button class="chip" data-filter="competitions" role="tab" aria-selected="false">Competitions<span class="chip-count"></span></button>
+          </div>
+
+          <!-- Projects: written here in HTML (details popup data lives in js/script.js) -->
+          <div class="xp-group" data-group="projects">
+            <div class="xp-group-head"><h3>Projects</h3><span class="xp-group-count"></span></div>
+            <div class="projects">
             <!-- Proker OSIS -->
             <article class="project reveal" data-project="proker-osis">
               <a class="project-media" href="https://proker-osis-iqis.vercel.app" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Jadwal Proker OSIS live app">
@@ -365,14 +377,43 @@
               </div>
             </article>
 
+            <!-- EARTHORA -->
+            <article class="project reverse reveal" data-project="earthora">
+              <a class="project-media" href="https://earthora-chi.vercel.app" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open EARTHORA live site">
+                <img src="assets/projects-img/earthora.webp" alt="EARTHORA homepage — The future of our planet starts with us" width="1600" height="900" loading="lazy" />
+                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live site</span>
+              </a>
+              <div class="project-body">
+                <span class="project-index mono">02</span>
+                <h3>EARTHORA</h3>
+                <p class="project-kind">Environmental education platform <span class="status">Live</span></p>
+                <ul class="tags" aria-label="Built with">
+                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
+                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
+                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
+                </ul>
+                <p>
+                  A site that explains five connected environmental issues with
+                  sourced data, then turns them into simple everyday actions.
+                  Issue tabs, searchable articles with category filters, and a
+                  "nature journal" design with numbered chapters and captioned photos.
+                </p>
+                <div class="project-actions">
+                  <a class="btn btn-sm btn-primary" href="https://earthora-chi.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Live site</a>
+                  <a class="btn btn-sm btn-ghost" href="https://github.com/Maulsz/earthOra" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <button class="btn btn-sm btn-text" type="button" data-open="earthora">Details <i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </article>
+
             <!-- Mangkasara -->
-            <article class="project reverse reveal" data-project="mangkasara">
+            <article class="project reveal" data-project="mangkasara">
               <a class="project-media" href="https://maulsz.github.io/Mangkasara/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Mangkasara live demo">
                 <img src="assets/projects-img/mangkasara.webp" alt="Mangkasara homepage — Discover the Taste of Makassar" width="1600" height="900" loading="lazy" />
                 <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
               </a>
               <div class="project-body">
-                <span class="project-index mono">02</span>
+                <span class="project-index mono">03</span>
                 <h3>Mangkasara</h3>
                 <p class="project-kind">Culinary encyclopedia <span class="status">In progress</span></p>
                 <ul class="tags" aria-label="Built with">
@@ -395,13 +436,13 @@
             </article>
 
             <!-- Jejak Nusa -->
-            <article class="project reveal" data-project="jejak-nusa">
+            <article class="project reverse reveal" data-project="jejak-nusa">
               <a class="project-media" href="https://maulsz.github.io/Jejak-Nusa/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Jejak Nusa live demo">
                 <img src="assets/projects-img/jejak-nusa.webp" alt="Jejak Nusa homepage — More Than Places, It's Stories" width="1600" height="900" loading="lazy" />
                 <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
               </a>
               <div class="project-body">
-                <span class="project-index mono">03</span>
+                <span class="project-index mono">04</span>
                 <h3>Jejak Nusa</h3>
                 <p class="project-kind">Cultural exploration site <span class="status">Dummy project</span></p>
                 <ul class="tags" aria-label="Built with">
@@ -422,61 +463,25 @@
                 </div>
               </div>
             </article>
+            </div>
+          </div>
 
-            <!-- Fazzilet -->
-            <article class="project reverse reveal" data-project="fazzilet">
-              <a class="project-media" href="https://student-arc.github.io/Fazzilet-Landing-Page/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Fazzilet live demo">
-                <img src="assets/projects-img/fazzilet.webp" alt="Fazzilet landing page preview" width="1600" height="900" loading="lazy" />
-                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
-              </a>
-              <div class="project-body">
-                <span class="project-index mono">04</span>
-                <h3>Fazzilet</h3>
-                <p class="project-kind">E-commerce landing page</p>
-                <ul class="tags" aria-label="Built with">
-                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
-                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
-                </ul>
-                <p>
-                  A minimalist cosmetic e-commerce platform offering premium beauty
-                  brands like Wardah, Kahf and Emina, with a seamless direct
-                  ordering system.
-                </p>
-                <div class="project-actions">
-                  <a class="btn btn-sm btn-primary" href="https://student-arc.github.io/Fazzilet-Landing-Page/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
-                  <a class="btn btn-sm btn-ghost" href="https://github.com/Student-arc/Fazzilet-Landing-Page.git" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> Source</a>
-                  <button class="btn btn-sm btn-text" type="button" data-open="fazzilet">Details <i class="fa-solid fa-plus"></i></button>
-                </div>
-              </div>
-            </article>
+          <!-- Certifications: rendered by js/script.js from js/experience-data.js -->
+          <div class="xp-group" data-group="certifications" hidden>
+            <div class="xp-group-head"><h3>Certifications</h3><span class="xp-group-count"></span></div>
+            <div class="xp-grid" data-list="certifications"></div>
+          </div>
 
-            <!-- Sici -->
-            <article class="project reveal" data-project="sici">
-              <a class="project-media" href="https://sici-dev.github.io/Sici/" target="_blank" rel="noopener noreferrer" data-tilt aria-label="Open Sici live demo">
-                <img src="assets/projects-img/sici.webp" alt="Sici Islamic learning platform preview" width="1600" height="900" loading="lazy" />
-                <span class="media-cta"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</span>
-              </a>
-              <div class="project-body">
-                <span class="project-index mono">05</span>
-                <h3>Sici</h3>
-                <p class="project-kind">Educational web platform · Team project</p>
-                <ul class="tags" aria-label="Built with">
-                  <li><img src="assets/icon/html.webp" alt="" />HTML</li>
-                  <li><img src="assets/icon/css.webp" alt="" />CSS</li>
-                  <li><img src="assets/icon/js.webp" alt="" />JavaScript</li>
-                </ul>
-                <p>
-                  A collaborative school project built to support Islamic
-                  learning — helping Hafidz keep up their Murojaah routine and
-                  guiding beginners who are learning to read the Quran.
-                </p>
-                <div class="project-actions">
-                  <a class="btn btn-sm btn-primary" href="https://sici-dev.github.io/Sici/" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> Demo</a>
-                  <a class="btn btn-sm btn-ghost" href="https://github.com/sici-dev/Sici.git" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-                  <button class="btn btn-sm btn-text" type="button" data-open="sici">Details <i class="fa-solid fa-plus"></i></button>
-                </div>
-              </div>
-            </article>
+          <!-- Organization: rendered by js/script.js from js/experience-data.js -->
+          <div class="xp-group" data-group="organizations" hidden>
+            <div class="xp-group-head"><h3>Organization</h3><span class="xp-group-count"></span></div>
+            <div class="xp-grid" data-list="organizations"></div>
+          </div>
+
+          <!-- Competitions: rendered by js/script.js from js/experience-data.js -->
+          <div class="xp-group" data-group="competitions" hidden>
+            <div class="xp-group-head"><h3>Competitions</h3><span class="xp-group-count"></span></div>
+            <div class="xp-grid" data-list="competitions"></div>
           </div>
 
           <div class="more-projects reveal">
@@ -557,6 +562,7 @@
     </dialog>
 
 
+    <script src="js/experience-data.js" defer></script>
     <script src="js/script.js" defer></script>
   </body>
 </html>

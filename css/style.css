@@ -1587,6 +1587,240 @@ i.ext {
   margin-top: 26px;
 }
 
+/* ---------- Experience (filters, groups, cards) ---------- */
+#experience [hidden] {
+  display: none !important;
+}
+
+.xp-filters {
+  margin-bottom: 40px;
+}
+
+.chip .chip-count {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.xp-group + .xp-group {
+  margin-top: 88px;
+}
+
+.xp-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.xp-group-head h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.xp-group-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+
+.xp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* no overflow:hidden — it would clip the .spot glowing edge; the thumb rounds itself */
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.6s var(--ease),
+    translate 0.6s var(--ease);
+}
+
+.xp-card:hover {
+  border-color: var(--border-strong);
+  translate: 0 -6px;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme="light"] .xp-card:hover {
+  box-shadow: 0 24px 48px -28px rgba(8, 40, 36, 0.3);
+}
+
+.xp-card-body {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+  padding: 20px 22px 22px;
+}
+
+.xp-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.xp-card h4 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.xp-desc {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.xp-card .project-actions {
+  margin-top: 8px;
+}
+
+/* certificate image (no image = patterned box with an icon) */
+.xp-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background:
+    repeating-linear-gradient(45deg, var(--surface-2) 0 10px, transparent 10px 20px),
+    var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 34px;
+}
+
+.xp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+a.xp-thumb:hover img {
+  transform: scale(1.04);
+}
+
+/* organization / competition: icon or logo + title row */
+.xp-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 84px; /* room for the placeholder badge */
+}
+
+.xp-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-2);
+  font-size: 20px;
+}
+
+.xp-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.xp-points {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.xp-points li {
+  display: flex;
+  gap: 10px;
+}
+
+.xp-points li::before {
+  content: "→";
+  color: var(--primary-2);
+  font-family: var(--font-mono);
+}
+
+.xp-award {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .xp-icon,
+:root[data-theme="light"] .xp-award,
+:root[data-theme="light"] .xp-points li::before {
+  color: var(--primary);
+}
+
+/* only on items marked `placeholder: true` (local preview only) */
+.xp-placeholder {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px dashed #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* phones: filter tabs become one row you can swipe */
+@media (max-width: 640px) {
+  .xp-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .xp-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xp-filters .chip {
+    flex: none;
+  }
+
+  .xp-group + .xp-group {
+    margin-top: 64px;
+  }
+}
+
 .more-projects {
   margin-top: 56px;
   display: flex;
@@ -1987,6 +2221,17 @@ i.ext {
     box-shadow 0.45s ease,
     border-color 0.45s ease;
   transition-delay: 0s;
+}
+
+/* Same problem for Experience cards: keep the staggered entrance
+   (delay only on opacity/transform) and a smooth hover (no delay) */
+.xp-card.reveal {
+  transition:
+    opacity 0.9s var(--ease) var(--d, 0s),
+    transform 0.9s var(--ease) var(--d, 0s),
+    border-color 0.45s ease,
+    box-shadow 0.6s var(--ease),
+    translate 0.6s var(--ease);
 }
 
 /* About photo is a much wider card: a tighter, softer glow than the portrait */
